@@ -7,5 +7,3 @@ func _apply_effect() -> void:
 func _do_whatever() -> void:
 	if stack_count <= 1:
 		FPSController.instance.velocity.y = FPSController.instance.jump_velocity
-	
-	print(stack_count)
