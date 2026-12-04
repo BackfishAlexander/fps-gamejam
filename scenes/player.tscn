@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dgwxirpc03jlv" path="res://scripts/player/item_manager.gd" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://bgdk8cmdu0vyk" path="res://scripts/equippables/hand_view.gd" id="3_view"]
 [ext_resource type="Resource" uid="uid://b5gvfx6xmceer" path="res://resources/equippables/empty_hand.tres" id="4_empty"]
-[ext_resource type="PackedScene" path="res://scenes/equippable_pickup.tscn" id="5_pickup"]
+[ext_resource type="PackedScene" uid="uid://bjqmcmq56fqj" path="res://scenes/equippable_pickup.tscn" id="5_pickup"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4

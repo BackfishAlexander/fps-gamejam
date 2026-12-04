@@ -83,3 +83,7 @@ data = ExtResource("5_cig")
 [node name="ItemPickup" parent="." unique_id=411261827 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 0.07468295)
 item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup2" parent="." unique_id=2020374457 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 5.8739967)
+item_resource = ExtResource("7_nfk4m")
