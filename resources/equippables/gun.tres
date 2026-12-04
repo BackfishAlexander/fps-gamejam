@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquippableData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/equippables/equippable_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/equippables/sprite_sheet_anim.gd" id="2_anim"]
+[ext_resource type="Script" path="res://scripts/equippables/behaviors/gun_behavior.gd" id="3_behav"]
+[ext_resource type="Texture2D" path="res://textures/spritesheets/gun_idle_sheet.png" id="4_idle_tex"]
+[ext_resource type="Texture2D" path="res://textures/spritesheets/gun_shoot_sheet.png" id="5_use_tex"]
+
+[sub_resource type="Resource" id="Resource_idle"]
+script = ExtResource("2_anim")
+texture = ExtResource("4_idle_tex")
+frame_size = Vector2i(160, 180)
+columns = 25
+frame_count = 30
+fps = 15.0
+loop = true
+
+[sub_resource type="Resource" id="Resource_use"]
+script = ExtResource("2_anim")
+texture = ExtResource("5_use_tex")
+frame_size = Vector2i(160, 180)
+columns = 10
+frame_count = 10
+fps = 15.0
+loop = false
+action_trigger_frame = 1
+
+[resource]
+script = ExtResource("1_data")
+id = &"gun"
+display_name = "Pistol"
+behavior_script = ExtResource("3_behav")
+idle_anim = SubResource("Resource_idle")
+use_anim = SubResource("Resource_use")
+placeholder_color = Color(0.22, 0.24, 0.28, 1)
