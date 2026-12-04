@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://qey1djfph88v" path="res://scripts/equippables/behaviors/gun_behavior.gd" id="3_behav"]
 [ext_resource type="Texture2D" uid="uid://26hyfycmgsti" path="res://textures/spritesheets/gun_idle_sheet.png" id="4_idle_tex"]
 [ext_resource type="Texture2D" uid="uid://1a8065ewn6fb" path="res://textures/spritesheets/gun_shoot_sheet.png" id="5_use_tex"]
+[ext_resource type="AudioStream" uid="uid://dssjisvbeuj5c" path="res://audio/sfx/shot.ogg" id="6_pknw1"]
 
 [sub_resource type="Resource" id="Resource_idle"]
 script = ExtResource("2_anim")
@@ -28,3 +29,4 @@ behavior_script = ExtResource("3_behav")
 idle_anim = SubResource("Resource_idle")
 use_anim = SubResource("Resource_use")
 placeholder_color = Color(0.22, 0.24, 0.28, 1)
+use_sfx = ExtResource("6_pknw1")

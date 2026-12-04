@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bgdk8cmdu0vyk" path="res://scripts/equippables/hand_view.gd" id="3_view"]
 [ext_resource type="Resource" uid="uid://b5gvfx6xmceer" path="res://resources/equippables/empty_hand.tres" id="4_empty"]
 [ext_resource type="PackedScene" uid="uid://bjqmcmq56fqj" path="res://scenes/equippable_pickup.tscn" id="5_pickup"]
+[ext_resource type="AudioStream" uid="uid://dssjisvbeuj5c" path="res://audio/sfx/shot.ogg" id="7_fjrip"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4
@@ -70,3 +71,7 @@ mouse_filter = 2
 expand_mode = 3
 stretch_mode = 5
 script = ExtResource("3_view")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=950380586]
+stream = ExtResource("7_fjrip")
+bus = &"Soundeffects"

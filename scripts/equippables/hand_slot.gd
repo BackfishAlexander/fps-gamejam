@@ -31,6 +31,7 @@ func initialize(
 	view = hand_view
 	_empty_data = empty_hand_data
 	_sfx_player = AudioStreamPlayer.new()
+	_sfx_player.bus = "Soundeffects"
 	add_child(_sfx_player)
 	if view != null:
 		view.action_frame_reached.connect(_on_action_frame)
