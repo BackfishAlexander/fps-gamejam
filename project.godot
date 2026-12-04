@@ -15,6 +15,10 @@ run/main_scene="uid://qhfr7qpmt2uu"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://cuqnpeks81ql0"
+
 [autoload]
 
 StatManager="*uid://c5qhwuu2f2y2a"
@@ -77,6 +81,7 @@ drop_right={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
