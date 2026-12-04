@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://qhfr7qpmt2uu"]
 
 [ext_resource type="AudioStream" uid="uid://du4n120g587cv" path="res://audio/temp-music.mp3" id="1_music"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://scenes/equippable_pickup.tscn" id="3_pickup"]
-[ext_resource type="Resource" path="res://resources/equippables/gun.tres" id="4_gun"]
-[ext_resource type="Resource" path="res://resources/equippables/cig.tres" id="5_cig"]
+[ext_resource type="PackedScene" uid="uid://dwp3c2cjkof46" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bjqmcmq56fqj" path="res://scenes/equippable_pickup.tscn" id="3_pickup"]
+[ext_resource type="Resource" uid="uid://cimfrvrn7gftv" path="res://resources/equippables/gun.tres" id="4_gun"]
+[ext_resource type="Resource" uid="uid://cxsvjow5glj03" path="res://resources/equippables/cig.tres" id="5_cig"]
+[ext_resource type="PackedScene" uid="uid://yujqabvl0mex" path="res://scenes/item_pickup.tscn" id="6_hq1ik"]
+[ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/test_item.tres" id="7_nfk4m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -44,6 +46,7 @@ autoplay = true
 
 [node name="Floor" type="StaticBody3D" parent="TestLevel" unique_id=1614350896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestLevel/Floor" unique_id=251062384]
 shape = SubResource("BoxShape3D_floor")
@@ -76,3 +79,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6384416, 0.25, -3)
 data = ExtResource("5_cig")
 
 [node name="Player" parent="." unique_id=1017654283 instance=ExtResource("2_player")]
+
+[node name="ItemPickup" parent="." unique_id=411261827 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 0.07468295)
+item_resource = ExtResource("7_nfk4m")

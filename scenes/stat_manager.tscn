@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c5qhwuu2f2y2a"]
+
+[ext_resource type="Script" uid="uid://dtdun24t6whh" path="res://scripts/player/stat_manager.gd" id="1_p11w3"]
+
+[node name="StatManager" type="Node" unique_id=2116499799]
+script = ExtResource("1_p11w3")

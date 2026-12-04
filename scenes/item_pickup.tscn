@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://yujqabvl0mex"]
+
+[ext_resource type="Script" uid="uid://cp083wves4lxd" path="res://scripts/items/item_pickup.gd" id="1_lgqak"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_yiukj"]
+[ext_resource type="PackedScene" uid="uid://dw87qs1qrvgf5" path="res://scenes/components/player_detector.tscn" id="3_72sof"]
+
+[node name="ItemPickup" type="Node3D" unique_id=411261827]
+script = ExtResource("1_lgqak")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=182946464]
+texture = ExtResource("2_yiukj")
+
+[node name="PlayerDetector" parent="." unique_id=910019522 instance=ExtResource("3_72sof")]

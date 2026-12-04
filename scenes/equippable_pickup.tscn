@@ -1,18 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjqmcmq56fqj"]
 
-[ext_resource type="Script" path="res://scripts/equippables/equippable_pickup.gd" id="1_pickup"]
+[ext_resource type="Script" uid="uid://cylxkq8phmjl4" path="res://scripts/equippables/equippable_pickup.gd" id="1_pickup"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_placeholder"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bd8a5"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q5hwa"]
+material = SubResource("StandardMaterial3D_bd8a5")
 size = Vector3(0.35, 0.35, 0.35)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_4jpb8"]
 size = Vector3(0.7, 0.7, 0.7)
 
-[node name="EquippablePickup" type="Area3D"]
+[node name="EquippablePickup" type="Area3D" unique_id=589812318]
+collision_mask = 2
 script = ExtResource("1_pickup")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("BoxMesh_placeholder")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1047926830]
+mesh = SubResource("BoxMesh_q5hwa")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("BoxShape3D_pickup")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=488536955]
+shape = SubResource("BoxShape3D_4jpb8")

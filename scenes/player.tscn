@@ -1,36 +1,41 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dwp3c2cjkof46"]
 
-[ext_resource type="Script" path="res://scripts/player/fps_controller.gd" id="1_ctrl"]
-[ext_resource type="Script" path="res://scripts/equippables/hand_inventory.gd" id="2_inv"]
-[ext_resource type="Script" path="res://scripts/equippables/hand_view.gd" id="3_view"]
-[ext_resource type="Resource" path="res://resources/equippables/empty_hand.tres" id="4_empty"]
+[ext_resource type="Script" uid="uid://dwe6d83s6k4pb" path="res://scripts/player/fps_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" uid="uid://dkhw4k3cnwuj3" path="res://scripts/equippables/hand_inventory.gd" id="2_inv"]
+[ext_resource type="Script" uid="uid://dgwxirpc03jlv" path="res://scripts/player/item_manager.gd" id="2_tuyoq"]
+[ext_resource type="Script" uid="uid://bgdk8cmdu0vyk" path="res://scripts/equippables/hand_view.gd" id="3_view"]
+[ext_resource type="Resource" uid="uid://b5gvfx6xmceer" path="res://resources/equippables/empty_hand.tres" id="4_empty"]
 [ext_resource type="PackedScene" path="res://scenes/equippable_pickup.tscn" id="5_pickup"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4
 height = 1.8
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=690488813]
+collision_layer = 2
 script = ExtResource("1_ctrl")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="ItemManager" type="Node3D" parent="." unique_id=667895050]
+script = ExtResource("2_tuyoq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1848140577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_player")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1619350835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 current = true
 
-[node name="HandInventory" type="Node" parent="."]
+[node name="HandInventory" type="Node" parent="." unique_id=1444591535]
 script = ExtResource("2_inv")
 empty_hand_data = ExtResource("4_empty")
 pickup_scene = ExtResource("5_pickup")
 right_hand_view_path = NodePath("../HandsLayer/HandsUI/RightHand")
 left_hand_view_path = NodePath("../HandsLayer/HandsUI/LeftHand")
 
-[node name="HandsLayer" type="CanvasLayer" parent="."]
+[node name="HandsLayer" type="CanvasLayer" parent="." unique_id=596244298]
 
-[node name="HandsUI" type="Control" parent="HandsLayer"]
+[node name="HandsUI" type="Control" parent="HandsLayer" unique_id=201718223]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +44,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="LeftHand" type="TextureRect" parent="HandsLayer/HandsUI"]
+[node name="LeftHand" type="TextureRect" parent="HandsLayer/HandsUI" unique_id=1413206130]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 9
@@ -52,7 +57,7 @@ flip_h = true
 script = ExtResource("3_view")
 time_offset = 1.0
 
-[node name="RightHand" type="TextureRect" parent="HandsLayer/HandsUI"]
+[node name="RightHand" type="TextureRect" parent="HandsLayer/HandsUI" unique_id=1544895434]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 11

@@ -1,27 +1,22 @@
-[gd_resource type="Resource" script_class="EquippableData" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="EquippableData" format=3 uid="uid://cxsvjow5glj03"]
 
-[ext_resource type="Script" path="res://scripts/equippables/equippable_data.gd" id="1_data"]
-[ext_resource type="Script" path="res://scripts/equippables/sprite_sheet_anim.gd" id="2_anim"]
-[ext_resource type="Script" path="res://scripts/equippables/behaviors/cig_behavior.gd" id="3_behav"]
-[ext_resource type="Texture2D" path="res://textures/spritesheets/cig_idle_sheet.png" id="4_idle_tex"]
-[ext_resource type="Texture2D" path="res://textures/spritesheets/cig_smoke_sheet.png" id="5_use_tex"]
+[ext_resource type="Script" uid="uid://k0shiqc5ne71" path="res://scripts/equippables/equippable_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cy0r1pcsrb2g5" path="res://scripts/equippables/sprite_sheet_anim.gd" id="2_anim"]
+[ext_resource type="Script" uid="uid://v062nrsxhu2i" path="res://scripts/equippables/behaviors/cig_behavior.gd" id="3_behav"]
+[ext_resource type="Texture2D" uid="uid://cew75vi5vqx25" path="res://textures/spritesheets/cig_idle_sheet.png" id="4_idle_tex"]
+[ext_resource type="Texture2D" uid="uid://bcf2ifqglseq" path="res://textures/spritesheets/cig_smoke_sheet.png" id="5_use_tex"]
 
 [sub_resource type="Resource" id="Resource_idle"]
 script = ExtResource("2_anim")
 texture = ExtResource("4_idle_tex")
-frame_size = Vector2i(160, 180)
 columns = 25
 frame_count = 30
-fps = 15.0
-loop = true
 
 [sub_resource type="Resource" id="Resource_use"]
 script = ExtResource("2_anim")
 texture = ExtResource("5_use_tex")
-frame_size = Vector2i(160, 180)
 columns = 25
 frame_count = 45
-fps = 15.0
 loop = false
 action_trigger_frame = 18
 

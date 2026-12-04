@@ -121,4 +121,4 @@ func _on_slot_item_changed(side: int, data: EquippableData) -> void:
 
 
 func _on_slot_item_used(side: int, data: EquippableData) -> void:
-	hand_used.emit(side, data)
+	hand_used.emit() # Temporarily removed the arguments to make the signal work

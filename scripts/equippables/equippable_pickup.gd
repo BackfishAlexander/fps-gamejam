@@ -19,7 +19,6 @@ func _ready() -> void:
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 
-
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return

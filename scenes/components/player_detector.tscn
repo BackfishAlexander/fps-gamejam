@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dw87qs1qrvgf5"]
+
+[ext_resource type="Script" uid="uid://nmdetv8p7ypr" path="res://scripts/components/player_detector.gd" id="1_qd50k"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qd50k"]
+radius = 1.5
+
+[node name="PlayerDetector" type="Area3D" unique_id=910019522]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_qd50k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1676067387]
+shape = SubResource("SphereShape3D_qd50k")

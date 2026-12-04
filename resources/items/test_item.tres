@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://devymrdvhd5e4"]
+
+[ext_resource type="PackedScene" uid="uid://b3ns2sdoh321e" path="res://scenes/item_nodes/test_item.tscn" id="1_bif4y"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_bppqf"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_psov8"]
+
+[resource]
+script = ExtResource("1_psov8")
+item_name = "Godot Logo"
+item_description = "Does blah blah"
+item_sprite = ExtResource("1_bppqf")
+stat_id = 1
+stat_amount = 2.0
+stat_is_multiplier = true
+item_node = ExtResource("1_bif4y")
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

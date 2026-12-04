@@ -1,6 +1,8 @@
 class_name FPSController
 extends CharacterBody3D
 
+static var instance: FPSController
+
 @export var move_speed := 6.0
 @export var jump_velocity := 4.8
 @export var mouse_sensitivity := 0.0025
@@ -9,9 +11,11 @@ var _pitch := 0.0
 
 @onready var camera: Camera3D = $Camera3D
 @onready var inventory: HandInventory = $HandInventory
+@onready var item_manager: ItemManager = $ItemManager
 
 
 func _ready() -> void:
+	instance = self
 	inventory.initialize(self, camera)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -53,8 +57,8 @@ func _physics_process(delta: float) -> void:
 		float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
 	).normalized()
 	var dir := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-	velocity.x = dir.x * move_speed
-	velocity.z = dir.z * move_speed
+	velocity.x = dir.x * StatManager.get_stat(Stat.Id.SPEED, move_speed)
+	velocity.z = dir.z * StatManager.get_stat(Stat.Id.SPEED, move_speed)
 	move_and_slide()
 
 
