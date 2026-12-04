@@ -29,6 +29,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _pickup() -> void:
 	FPSController.instance.item_manager.add_item(item_resource)
 	_popup_instance.disappear()
+	queue_free()
 
 func _show_popup() -> void:
 	var instance = _interact_popup.instantiate() as InteractPopup
