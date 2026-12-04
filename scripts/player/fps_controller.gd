@@ -49,12 +49,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity") * delta
-	elif Input.is_key_pressed(Input.is_action_pressed("jump")):
+	elif Input.is_action_pressed("jump"):
 		velocity.y = jump_velocity
 
 	var input_dir := Vector2(
-		float(Input.is_action_just_pressed("right")) - float(Input.is_action_just_pressed("left")),
-		float(Input.is_action_pressed("backward"))) - float(Input.is_action_pressed("backward"))
+		float(Input.is_action_pressed("right")) - float(Input.is_action_pressed("left")),
+		float(Input.is_action_pressed("backward")) - float(Input.is_action_pressed("forward"))
 	).normalized()
 	var dir := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	velocity.x = dir.x * StatManager.get_stat(Stat.Id.SPEED, move_speed)
