@@ -16,4 +16,6 @@ func _ready() -> void:
 	parent.body = self
 
 func _process(_delta: float) -> void:
-	sprite.look_at(FPSController.instance.camera.global_position)
+	var camera_position: Vector3 = FPSController.instance.camera.global_position
+	if sprite.global_position != camera_position:
+		sprite.look_at(FPSController.instance.camera.global_position)
