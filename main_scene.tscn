@@ -35,17 +35,16 @@ size = Vector3(1, 2.5, 0.1)
 
 [node name="MainScene" type="Node3D" unique_id=267587735]
 
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1296941742]
+stream = ExtResource("1_music")
+autoplay = true
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1112000152]
 environment = SubResource("Environment_1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=64433586]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 6, 0)
 shadow_enabled = true
-
-[node name="Music" type="AudioStreamPlayer3D" parent="." unique_id=928826959]
-stream = ExtResource("1_music")
-attenuation_model = 3
-autoplay = true
 
 [node name="TestLevel" type="Node3D" parent="." unique_id=1874031437]
 
