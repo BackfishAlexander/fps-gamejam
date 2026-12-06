@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://csrybf2w078sc"]
+
+[ext_resource type="Script" uid="uid://j67xmq3g64su" path="res://scripts/projectiles/projectile_body.gd" id="1_bri0c"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_knce4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0k244"]
+size = Vector3(1.2, 1.2, 0.2)
+
+[node name="NormalBullet" type="Node3D" unique_id=655325840 node_paths=PackedStringArray("sprite", "collision_shape")]
+script = ExtResource("1_bri0c")
+sprite = NodePath("Sprite3D")
+collision_shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://j67xmq3g64su"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1222152062]
+shape = SubResource("BoxShape3D_0k244")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1607329783]
+texture = ExtResource("2_knce4")

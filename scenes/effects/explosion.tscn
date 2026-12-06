@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dchl7e3livem6"]
+
+[ext_resource type="Script" uid="uid://bmbcidkwrqnm1" path="res://scripts/effects/explosion/explosion.gd" id="1_8dm26"]
+
+[sub_resource type="Gradient" id="Gradient_8g055"]
+offsets = PackedFloat32Array(0, 0.5631068, 1)
+colors = PackedColorArray(1, 0.20784314, 0.015686275, 1, 1, 0.20784314, 0.015686275, 1, 0.29954746, 0.29954746, 0.29954743, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8g055"]
+gradient = SubResource("Gradient_8g055")
+
+[sub_resource type="Curve" id="Curve_8g055"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5905173, 0.6629214), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8g055"]
+curve = SubResource("Curve_8g055")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8dm26"]
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 1.0
+initial_velocity_max = 50.0
+scale_curve = SubResource("CurveTexture_8g055")
+color_ramp = SubResource("GradientTexture1D_8g055")
+turbulence_enabled = true
+turbulence_noise_scale = 3.285
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8dm26"]
+vertex_color_use_as_albedo = true
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_8g055"]
+material = SubResource("StandardMaterial3D_8dm26")
+
+[node name="Explosion" type="GPUParticles3D" unique_id=2090505836]
+emitting = false
+amount = 64
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_8dm26")
+draw_pass_1 = SubResource("QuadMesh_8g055")
+script = ExtResource("1_8dm26")
+
+[connection signal="finished" from="." to="." method="_on_finished"]
