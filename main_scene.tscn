@@ -7,6 +7,8 @@
 [ext_resource type="Resource" uid="uid://cxsvjow5glj03" path="res://resources/equippables/cig.tres" id="5_cig"]
 [ext_resource type="PackedScene" uid="uid://yujqabvl0mex" path="res://scenes/item_pickup.tscn" id="6_hq1ik"]
 [ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/test_item.tres" id="7_nfk4m"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="8_66tet"]
+[ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="9_7ycvg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -27,6 +29,9 @@ albedo_color = Color(0.28, 0.3, 0.33, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 material = SubResource("StandardMaterial3D_floor")
 size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 2.5, 0.1)
 
 [node name="MainScene" type="Node3D" unique_id=267587735]
 
@@ -87,3 +92,39 @@ item_resource = ExtResource("7_nfk4m")
 [node name="ItemPickup2" parent="." unique_id=2020374457 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 5.8739967)
 item_resource = ExtResource("7_nfk4m")
+
+[node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)
+collision_layer = 4
+
+[node name="Sprite3D" type="Sprite3D" parent="Dummy" unique_id=1766293515]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1.2885504, 0)
+texture = ExtResource("8_66tet")
+
+[node name="HealthComponent" type="Node" parent="Dummy" unique_id=1572148838 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../Sprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy" unique_id=998805099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2034414, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Dummy2" type="CharacterBody3D" parent="." unique_id=353990815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.3978815)
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy2" unique_id=1806792655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2034414, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Sprite3D" type="Sprite3D" parent="Dummy2" unique_id=1726521062]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1.2885504, 0)
+texture = ExtResource("8_66tet")
+
+[node name="HealthComponent" type="Node" parent="Dummy2" unique_id=1529918284 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../Sprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
