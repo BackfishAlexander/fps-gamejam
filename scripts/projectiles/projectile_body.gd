@@ -6,7 +6,7 @@ extends Node3D
 
 func _ready() -> void:
 	assert(
-		sprite || collision_shape,
+		collision_shape,
 		"ProjectileBody '%s' must have a sprite and collision_shape assigned." % name
 	)
 	
