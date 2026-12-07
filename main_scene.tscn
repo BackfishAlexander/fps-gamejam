@@ -118,6 +118,58 @@ item_resource = ExtResource("11_42l1d")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.442453, 0.5642967, 7.2554007)
 item_resource = ExtResource("11_42l1d")
 
+[node name="ItemPickup8" parent="PickupTestContainer" unique_id=523922555 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9335213, 0.5642967, 8.726054)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup9" parent="PickupTestContainer" unique_id=1102845758 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.676942, 0.5642967, 8.7882)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup10" parent="PickupTestContainer" unique_id=689025485 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.442453, 0.5642967, 8.711402)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup11" parent="PickupTestContainer" unique_id=1143079384 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.001773, 0.5642967, 8.539155)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup12" parent="PickupTestContainer" unique_id=2019113956 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.993791, 0.5642967, 7.2554007)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup13" parent="PickupTestContainer" unique_id=894417373 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.249416, 0.6641314, 9.806188)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup14" parent="PickupTestContainer" unique_id=125645682 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.060902, 0.6641314, 9.806188)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup15" parent="PickupTestContainer" unique_id=224091723 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.614603, 0.6641314, 9.806188)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup16" parent="PickupTestContainer" unique_id=87122627 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.105671, 0.6641314, 11.276841)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup17" parent="PickupTestContainer" unique_id=2035860197 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.849091, 0.6641314, 11.338988)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup18" parent="PickupTestContainer" unique_id=1798476801 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.614603, 0.6641314, 11.262189)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup19" parent="PickupTestContainer" unique_id=1990159268 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.1739235, 0.6641314, 11.089942)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup20" parent="PickupTestContainer" unique_id=331168290 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.165939, 0.6641314, 9.806188)
+item_resource = ExtResource("11_42l1d")
+
 [node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)
 collision_layer = 4
