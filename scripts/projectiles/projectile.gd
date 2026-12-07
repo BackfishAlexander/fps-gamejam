@@ -7,6 +7,7 @@ signal world_hit
 
 @onready var shape_cast = $ShapeCast3D
 
+var hit_sfx = preload("res://audio/sfx/hit.ogg")
 var body: ProjectileBody
 var direction: Vector3
 var speed: float
@@ -56,6 +57,8 @@ func _hit_body(node: Node3D):
 	
 	var health_component: HealthComponent = node.get_node_or_null("HealthComponent")
 	if health_component:
+		AudioManager.play_world_sfx(global_position, hit_sfx, 0.8, 1.2)
+		
 		health_component.take_damage(damage)
 		health -= 1
 		if health <= 0:
