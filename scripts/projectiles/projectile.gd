@@ -11,7 +11,7 @@ var body: ProjectileBody
 var direction: Vector3
 var speed: float
 var damage: float
-var health: int = 1
+var health: float = 1.0
 
 var _bodies_hit: Array = []
 
@@ -20,7 +20,7 @@ func initialize(
 	start_speed: float,
 	start_damage: float,
 	is_friendly: bool,
-	start_health: int = 1
+	start_health: float = 1.0
 ):
 	if is_friendly:
 		shape_cast.set_collision_mask_value(CollisionLayer.ENEMIES, true)
@@ -30,7 +30,7 @@ func initialize(
 	direction = start_direction
 	speed = start_speed
 	damage = start_damage
-	health = start_health
+	health = StatManager.get_stat(Stat.Id.PIERCE, start_health)
 	
 func _ready() -> void:
 	if body:

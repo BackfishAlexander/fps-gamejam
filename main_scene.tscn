@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/test_item.tres" id="7_nfk4m"]
 [ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="8_66tet"]
 [ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="9_7ycvg"]
+[ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -127,3 +128,16 @@ script = ExtResource("9_7ycvg")
 health = 10000.0
 sprite = NodePath("../Sprite3D")
 metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="PickupInfo" type="CanvasLayer" parent="." unique_id=769805968]
+script = ExtResource("10_wr18j")
+
+[node name="Container" type="Control" parent="PickupInfo" unique_id=683454945]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true

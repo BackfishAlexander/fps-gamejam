@@ -25,6 +25,7 @@ StatManager="*uid://c5qhwuu2f2y2a"
 CollisionLayer="*uid://c2vb56qyqv6lt"
 Effects="*uid://84ahugt1x3gs"
 AudioManager="*uid://c22syrdfpwnr0"
+Group="*uid://bgyps0q2ax6bd"
 
 [display]
 
