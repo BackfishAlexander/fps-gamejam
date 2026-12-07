@@ -11,12 +11,8 @@ func add_item(item: ItemResource) -> void:
 	if item.item_node:
 		_add_item_node(item)
 	
-	if item.stat_id != Stat.Id.NONE:
-		_add_stat_boost(
-			item.stat_id,
-			item.stat_amount,
-			item.stat_is_multiplier
-		)
+	if !item.stat_upgrades.is_empty():
+		_add_stat_boosts(item)
 		
 
 func _add_item_node(item_resource: ItemResource) -> void:
@@ -41,9 +37,10 @@ func _add_item_node(item_resource: ItemResource) -> void:
 		stack.amount = 1
 		_stack_count[item_name] = stack
 
-func _add_stat_boost(stat_id: Stat.Id, stat_amount: float, is_multiplier: bool = false) -> void:
-	if is_multiplier:
-		StatManager.add_multiplier(stat_id, stat_amount)
-	
-	else:
-		StatManager.add_flat_bonus(stat_id, stat_amount)
+func _add_stat_boosts(item: ItemResource) -> void:
+	for stat: StatUpgrade in item.stat_upgrades:
+		if stat.is_multiplier:
+			StatManager.add_multiplier(stat.stat_id, stat.amount)
+		
+		else:
+			StatManager.add_flat_bonus(stat.stat_id, stat.amount)

@@ -2,13 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://b6fk0tkn1xo06" path="res://textures/items/boot.png" id="1_fj6ot"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_mdloo"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="3_uabu3"]
+
+[sub_resource type="Resource" id="Resource_p11w3"]
+script = ExtResource("3_uabu3")
+amount = 1.1
+is_multiplier = true
+metadata/_custom_type_script = "uid://b0qtbjxd2drdp"
 
 [resource]
 script = ExtResource("1_mdloo")
 item_name = "Boot"
 item_description = "+10% Movement Speed"
 item_sprite = ExtResource("1_fj6ot")
-stat_id = 1
-stat_amount = 1.1
-stat_is_multiplier = true
+stat_upgrades = Array[ExtResource("3_uabu3")]([SubResource("Resource_p11w3")])
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"

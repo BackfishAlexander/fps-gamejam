@@ -2,4 +2,4 @@ extends Node
 
 class_name Stat
 
-enum Id { NONE, SPEED, PIERCE }
+enum Id { SPEED, PIERCE }

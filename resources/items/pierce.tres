@@ -2,13 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_bppqf"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_psov8"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="3_v1t0n"]
+
+[sub_resource type="Resource" id="Resource_uabu3"]
+script = ExtResource("3_v1t0n")
+stat_id = 1
+amount = 1.0
+metadata/_custom_type_script = "uid://b0qtbjxd2drdp"
 
 [resource]
 script = ExtResource("1_psov8")
 item_name = "Piercing Shot"
 item_description = "+1 Pierce"
 item_sprite = ExtResource("1_bppqf")
-stat_id = 2
-stat_amount = 1.0
-stat_is_multiplier = true
+stat_upgrades = Array[ExtResource("3_v1t0n")]([SubResource("Resource_uabu3")])
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"
