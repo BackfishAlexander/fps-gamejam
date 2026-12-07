@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://brjy8q868u4sj" path="res://resources/items/zigzag_bullets.tres" id="10_mo76n"]
 [ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
 [ext_resource type="Resource" uid="uid://ctbwit04oolwg" path="res://resources/items/orbiting_bullets.tres" id="11_42l1d"]
+[ext_resource type="Resource" uid="uid://c8m2vcyerrf22" path="res://resources/items/bullet_damage_speed_over_time.tres" id="12_2jcla"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -170,6 +171,22 @@ item_resource = ExtResource("11_42l1d")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.165939, 0.6641314, 9.806188)
 item_resource = ExtResource("11_42l1d")
 
+[node name="ItemPickup21" parent="PickupTestContainer" unique_id=713817339 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6308365, 0.836851, 6.7240934)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup22" parent="PickupTestContainer" unique_id=1213391076 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6308365, 0.836851, 8.288954)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup23" parent="PickupTestContainer" unique_id=577478428 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6308365, 0.836851, 10.31402)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup24" parent="PickupTestContainer" unique_id=528123579 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6308365, 0.836851, 12.764793)
+item_resource = ExtResource("12_2jcla")
+
 [node name="Label3D" type="Label3D" parent="PickupTestContainer" unique_id=1467005788]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.503726, 2.7926064, 7.64275)
 text = "Orbiting bullets"
@@ -190,6 +207,12 @@ text = "+10% speed
 [node name="Label3D5" type="Label3D" parent="PickupTestContainer" unique_id=897240096]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.1722546, 2.7926064, 7.111761)
 text = "+1 Pierce"
+
+[node name="Label3D6" type="Label3D" parent="PickupTestContainer" unique_id=758119158]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.568905, 2.7926064, 7.111761)
+text = "Bullets gain more
+speed and damage
+over time"
 
 [node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)

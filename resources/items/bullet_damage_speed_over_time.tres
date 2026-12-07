@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://c8m2vcyerrf22"]
+
+[ext_resource type="PackedScene" uid="uid://c61ntud0e2cvv" path="res://scenes/item_nodes/bullet_speed_damage_over_time.tscn" id="1_58rgk"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_dycbh"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_wuxpt"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_wuxpt"]
+
+[resource]
+script = ExtResource("1_dycbh")
+item_name = "Charged Bullets"
+item_description = "Bullets gain speed and damage over time"
+item_sprite = ExtResource("1_wuxpt")
+item_node = ExtResource("1_58rgk")
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

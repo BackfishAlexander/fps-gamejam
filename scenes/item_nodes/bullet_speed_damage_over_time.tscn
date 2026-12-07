@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c61ntud0e2cvv"]
+
+[ext_resource type="Script" uid="uid://b5tgneaojjb1b" path="res://scripts/items/item_nodes/bullet_speed_damage_over_time.gd" id="1_u6khc"]
+
+[node name="BulletSpeedDamageOverTime" type="Node3D" unique_id=1592459251]
+script = ExtResource("1_u6khc")

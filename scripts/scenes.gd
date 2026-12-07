@@ -6,3 +6,4 @@ const PROJECTILE: PackedScene = preload("res://scenes/projectiles/projectile.tsc
 # ProjectileModifiers in here for now as well, can move to a separate script later
 const MODIFIER_STANDING_STILL: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/standing_still.tscn")
 const MODIFIER_CAN_REPEATEDLY_HIT: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/can_repeatedly_hit.tscn")
+const MODIFIER_MORE_DAMAGE_SPEED_OVER_TIME: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/speed_damage_over_time.tscn")

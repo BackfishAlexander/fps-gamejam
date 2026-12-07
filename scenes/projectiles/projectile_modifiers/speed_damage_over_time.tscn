@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqp8t0i0271qk"]
+
+[ext_resource type="Script" uid="uid://gcankpngjdly" path="res://scripts/projectiles/projectile_modifiers/speed_damage_over_time.gd" id="1_tlbbm"]
+
+[node name="SpeedDamageOverTime" type="Node3D" unique_id=411510740]
+script = ExtResource("1_tlbbm")
