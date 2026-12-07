@@ -10,6 +10,7 @@ var current_anim: SpriteSheetAnim
 
 var _atlas := AtlasTexture.new()
 var _time := 0.0
+var _speed_scale := 1.0
 var _last_frame := -1
 var _action_fired := false
 
@@ -21,7 +22,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if current_anim == null or current_anim.texture == null or current_anim.frame_count <= 0:
 		return
-	_time += delta
+	_time += delta * _speed_scale
 	var raw_idx := int(_time * current_anim.fps)
 	var idx := raw_idx
 	if current_anim.loop:
@@ -42,10 +43,11 @@ func _process(delta: float) -> void:
 		_atlas.region = current_anim.get_frame_region(idx)
 
 
-func play(anim: SpriteSheetAnim, apply_offset: bool = false) -> void:
+func play(anim: SpriteSheetAnim, apply_offset: bool = false, speed_scale: float = 1.0) -> void:
 	current_anim = anim
 	_last_frame = -1
 	_action_fired = false
+	_speed_scale = maxf(0.01, speed_scale)
 	if anim == null or anim.texture == null:
 		_atlas.atlas = null
 		return

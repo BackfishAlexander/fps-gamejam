@@ -113,7 +113,7 @@ func try_use() -> bool:
 	item_used.emit(side, data)
 	if data.use_anim != null and view != null:
 		_playing_use = true
-		view.play(data.use_anim, false)
+		view.play(data.use_anim, false, behavior.get_use_anim_speed_scale(ctx))
 	else:
 		behavior.on_action_frame(ctx)
 		behavior.on_use_finished(ctx)
@@ -179,7 +179,7 @@ func _instantiate_behavior(item_data: EquippableData) -> EquippableBehavior:
 		var inst = item_data.behavior_script.new()
 		if inst is EquippableBehavior:
 			return inst
-	return EquippableBehavior.new()
+	return item_data.create_default_behavior()
 
 
 func _make_context() -> EquippableContext:

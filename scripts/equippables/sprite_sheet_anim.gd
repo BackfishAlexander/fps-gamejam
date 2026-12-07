@@ -26,3 +26,9 @@ func get_frame_region(frame_index: int) -> Rect2:
 	var row := safe_idx / cols
 	var col := safe_idx % cols
 	return Rect2(col * frame_size.x, row * frame_size.y, frame_size.x, frame_size.y)
+
+
+func get_duration() -> float:
+	if fps <= 0.0 or frame_count <= 0:
+		return 0.0
+	return float(frame_count) / fps

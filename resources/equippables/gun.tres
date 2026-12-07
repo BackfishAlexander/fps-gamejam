@@ -1,11 +1,12 @@
-[gd_resource type="Resource" script_class="EquippableData" format=3 uid="uid://cimfrvrn7gftv"]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cimfrvrn7gftv"]
 
-[ext_resource type="Script" uid="uid://k0shiqc5ne71" path="res://scripts/equippables/equippable_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cvqc71a7jr13s" path="res://scripts/equippables/weapon_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://cy0r1pcsrb2g5" path="res://scripts/equippables/sprite_sheet_anim.gd" id="2_anim"]
 [ext_resource type="Script" uid="uid://qey1djfph88v" path="res://scripts/equippables/behaviors/gun_behavior.gd" id="3_behav"]
 [ext_resource type="Texture2D" uid="uid://26hyfycmgsti" path="res://textures/spritesheets/gun_idle_sheet.png" id="4_idle_tex"]
 [ext_resource type="Texture2D" uid="uid://1a8065ewn6fb" path="res://textures/spritesheets/gun_shoot_sheet.png" id="5_use_tex"]
 [ext_resource type="AudioStream" uid="uid://dssjisvbeuj5c" path="res://audio/sfx/shot.ogg" id="6_pknw1"]
+[ext_resource type="PackedScene" uid="uid://csrybf2w078sc" path="res://scenes/projectiles/projectile_bodies/normal_bullet.tscn" id="7_bullet"]
 
 [sub_resource type="Resource" id="Resource_idle"]
 script = ExtResource("2_anim")
@@ -23,6 +24,8 @@ action_trigger_frame = 1
 
 [resource]
 script = ExtResource("1_data")
+fire_rate = 5.0
+projectile_body = ExtResource("7_bullet")
 id = &"gun"
 display_name = "Pistol"
 behavior_script = ExtResource("3_behav")

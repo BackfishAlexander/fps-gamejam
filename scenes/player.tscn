@@ -80,6 +80,7 @@ stream = ExtResource("7_fjrip")
 bus = &"Soundeffects"
 
 [node name="WeaponTest" type="Node3D" parent="." unique_id=1566825636]
+process_mode = 4
 script = ExtResource("8_smehm")
 projectile_body = ExtResource("9_ur7pv")
 

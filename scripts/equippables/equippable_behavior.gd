@@ -15,6 +15,14 @@ func setup(item_data: EquippableData, initial_uses: int = -2) -> void:
 		uses_left = initial_uses
 
 
+func get_cooldown(_ctx: EquippableContext) -> float:
+	return 0.0
+
+
+func get_use_anim_speed_scale(_ctx: EquippableContext) -> float:
+	return 1.0
+
+
 func can_use(_ctx: EquippableContext) -> bool:
 	if data == null or is_using or cooldown_remaining > 0.0:
 		return false
@@ -28,7 +36,7 @@ func use(ctx: EquippableContext) -> bool:
 		return false
 	if uses_left > 0:
 		uses_left -= 1
-	cooldown_remaining = data.use_cooldown
+	cooldown_remaining = get_cooldown(ctx)
 	is_using = data.use_anim != null
 	on_use(ctx)
 	return true

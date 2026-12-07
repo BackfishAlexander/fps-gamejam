@@ -13,7 +13,6 @@ extends Resource
 @export var equip_anim: SpriteSheetAnim
 
 @export_group("Usage")
-@export var use_cooldown := 0.0
 @export var can_hold_use := false
 @export var max_uses := -1
 @export var consume_on_empty := false
@@ -28,3 +27,7 @@ extends Resource
 @export var use_sfx: AudioStream
 @export var equip_sfx: AudioStream
 @export var drop_sfx: AudioStream
+
+
+func create_default_behavior() -> EquippableBehavior:
+	return EquippableBehavior.new()
