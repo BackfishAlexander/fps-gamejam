@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://ctpsg151a75ge" path="res://resources/items/speed.tres" id="8_qwutr"]
 [ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="9_7ycvg"]
 [ext_resource type="Resource" uid="uid://1oj07glmqp32" path="res://resources/items/bullet_explode_chance.tres" id="9_671wp"]
+[ext_resource type="Resource" uid="uid://brjy8q868u4sj" path="res://resources/items/zigzag_bullets.tres" id="10_mo76n"]
 [ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
@@ -87,17 +88,23 @@ data = ExtResource("5_cig")
 
 [node name="Player" parent="." unique_id=1017654283 instance=ExtResource("2_player")]
 
-[node name="ItemPickup" parent="." unique_id=411261827 instance=ExtResource("6_hq1ik")]
+[node name="PickupTestContainer" type="Node3D" parent="." unique_id=1640916150]
+
+[node name="ItemPickup" parent="PickupTestContainer" unique_id=411261827 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 0.07468295)
 item_resource = ExtResource("7_nfk4m")
 
-[node name="ItemPickup2" parent="." unique_id=2020374457 instance=ExtResource("6_hq1ik")]
+[node name="ItemPickup2" parent="PickupTestContainer" unique_id=2020374457 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 5.8739967)
 item_resource = ExtResource("8_qwutr")
 
-[node name="ItemPickup3" parent="." unique_id=1499694976 instance=ExtResource("6_hq1ik")]
+[node name="ItemPickup3" parent="PickupTestContainer" unique_id=1499694976 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5642967, 7.2554007)
 item_resource = ExtResource("9_671wp")
+
+[node name="ItemPickup4" parent="PickupTestContainer" unique_id=893664563 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2934241, 0.5642967, 7.2554007)
+item_resource = ExtResource("10_mo76n")
 
 [node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)

@@ -26,6 +26,7 @@ CollisionLayer="*uid://c2vb56qyqv6lt"
 Effects="*uid://84ahugt1x3gs"
 AudioManager="*uid://c22syrdfpwnr0"
 ProjectileSignals="*uid://dqeqvwpjnpjfd"
+ProjectileManager="*uid://bj8xif4ky4s3v"
 
 [display]
 

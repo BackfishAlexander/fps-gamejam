@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4356s7bkdt2a"]
+
+[ext_resource type="Script" uid="uid://3elfkpbq6axe" path="res://scripts/items/item_nodes/zigzag_bullets.gd" id="1_4ec2d"]
+
+[node name="ZigzagBullets" type="Node3D" unique_id=56778758]
+script = ExtResource("1_4ec2d")

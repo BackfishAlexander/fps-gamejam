@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bsiht4lqekngb"]
+
+[ext_resource type="Script" uid="uid://c4pv0wvqf4qpq" path="res://scripts/projectiles/projectile_modifiers/snake_pattern.gd" id="1_uyf6k"]
+
+[node name="SnakePattern" type="Node3D" unique_id=938931007]
+script = ExtResource("1_uyf6k")

@@ -7,6 +7,7 @@ func _ready() -> void:
 		assert("ProjectileModifier %s must be a direct child of Projectile." % name)
 	
 	projectile = get_parent()
+	
 	_apply_effects()
 
 func _apply_effects() -> void:

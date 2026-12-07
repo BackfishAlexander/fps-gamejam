@@ -23,15 +23,14 @@ func _shoot() -> void:
 	
 	for modifier in projectile_modifiers:
 		projectile_instance.add_child(modifier.instantiate())
-		
-	get_tree().current_scene.add_child(projectile_instance)
-	projectile_instance.global_position = player.instance.camera.global_position
 	
 	var direction = -player.instance.camera.global_transform.basis.z
-	projectile_instance.initialize(
-		direction,
-		10,
-		20,
-		true,
-		1
-	)
+	
+	var projectile_props: ProjectileProps = ProjectileProps.new()
+	projectile_props.direction = direction
+	projectile_props.speed = 10
+	projectile_props.damage = 20
+	projectile_props.is_friendly = true
+	
+	projectile_instance.initialize(projectile_props)
+	ProjectileManager.spawn_projectile(projectile_instance, player.instance.camera.global_position)

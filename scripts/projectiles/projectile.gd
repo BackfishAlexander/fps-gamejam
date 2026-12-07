@@ -13,29 +13,27 @@ var direction: Vector3
 var speed: float
 var damage: float
 var health: float = 1.0
+var is_friendly: bool
 
 var _bodies_hit: Array = []
 
-func initialize(
-	start_direction: Vector3, # We need a better prefix ToT
-	start_speed: float,
-	start_damage: float,
-	is_friendly: bool,
-	start_health: float = 1.0
-):
+func initialize(props: ProjectileProps):
+	direction = props.direction
+	speed = props.speed
+	damage = props.damage
+	health = StatManager.get_stat(Stat.Id.PIERCE, props.health)
+	is_friendly = props.is_friendly
+	
+func _ready() -> void:
+	if body:
+		shape_cast.shape = body.collision_shape.shape
+	
 	if is_friendly:
 		shape_cast.set_collision_mask_value(CollisionLayer.ENEMIES, true)
 	else:
 		shape_cast.set_collision_mask_value(CollisionLayer.PLAYERS, true)
 	
-	direction = start_direction
-	speed = start_speed
-	damage = start_damage
-	health = StatManager.get_stat(Stat.Id.PIERCE, start_health)
-	
-func _ready() -> void:
-	if body:
-		shape_cast.shape = body.collision_shape.shape
+	look_at(global_position + direction)
 
 func _physics_process(delta: float) -> void:
 	var movement = (direction * speed) * delta

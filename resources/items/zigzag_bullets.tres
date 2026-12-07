@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://brjy8q868u4sj"]
+
+[ext_resource type="PackedScene" uid="uid://4356s7bkdt2a" path="res://scenes/item_nodes/zigzag_bullets.tscn" id="1_2ea4f"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_04tp8"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_6yi6u"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_6yi6u"]
+
+[sub_resource type="Resource" id="Resource_uuldl"]
+script = ExtResource("2_6yi6u")
+stat_id = 1
+amount = 2.0
+metadata/_custom_type_script = "uid://b0qtbjxd2drdp"
+
+[resource]
+script = ExtResource("1_04tp8")
+item_name = "Zigzag!"
+item_description = "Items move in zigzag patterns. +2 Pierce"
+item_sprite = ExtResource("1_6yi6u")
+item_node = ExtResource("1_2ea4f")
+stat_upgrades = Array[ExtResource("2_6yi6u")]([SubResource("Resource_uuldl")])
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"
