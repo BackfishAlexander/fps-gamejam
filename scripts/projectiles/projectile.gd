@@ -7,6 +7,8 @@ signal world_hit
 
 @onready var shape_cast = $ShapeCast3D
 
+var last_hit_target: Node3D
+
 var hit_sfx = preload("res://audio/sfx/hit.ogg")
 var body: ProjectileBody
 var direction: Vector3
@@ -57,6 +59,7 @@ func _physics_process(delta: float) -> void:
 func _hit_body(node: Node3D):
 	if node in _bodies_hit: return
 	ProjectileSignals.bullet_hit.emit(node, global_position)
+	last_hit_target = node
 	
 	if node is CharacterBody3D:
 		body_hit.emit()

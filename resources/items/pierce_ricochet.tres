@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dug6xx5vp5pxq"]
+
+[ext_resource type="PackedScene" uid="uid://bl2qgype3hi40" path="res://scenes/item_nodes/pierce_ricochet.tscn" id="1_wwpj6"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_5xqud"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="3_2qkhs"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="4_t2tjg"]
+
+[sub_resource type="Resource" id="Resource_nppww"]
+script = ExtResource("4_t2tjg")
+stat_id = 1
+amount = 1.0
+metadata/_custom_type_script = "uid://b0qtbjxd2drdp"
+
+[resource]
+script = ExtResource("3_2qkhs")
+item_name = "Bouncy bullets"
+item_description = "Bullets bounce to a nearby enemy per pierce +1 Pierce"
+item_sprite = ExtResource("2_5xqud")
+item_node = ExtResource("1_wwpj6")
+stat_upgrades = Array[ExtResource("4_t2tjg")]([SubResource("Resource_nppww")])
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

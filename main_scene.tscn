@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
 [ext_resource type="Resource" uid="uid://ctbwit04oolwg" path="res://resources/items/orbiting_bullets.tres" id="11_42l1d"]
 [ext_resource type="Resource" uid="uid://c8m2vcyerrf22" path="res://resources/items/bullet_damage_speed_over_time.tres" id="12_2jcla"]
+[ext_resource type="Resource" uid="uid://dug6xx5vp5pxq" path="res://resources/items/pierce_ricochet.tres" id="13_m35m6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -93,6 +94,18 @@ data = ExtResource("5_cig")
 
 [node name="ItemPickup" parent="PickupTestContainer" unique_id=411261827 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.177286, 0.836851, 6.7240934)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup27" parent="PickupTestContainer" unique_id=1423831758 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.177286, 0.836851, 7.8401737)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup26" parent="PickupTestContainer" unique_id=800426473 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.177286, 0.836851, 9.906117)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup25" parent="PickupTestContainer" unique_id=1803520374 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.177286, 0.836851, 12.293923)
 item_resource = ExtResource("7_nfk4m")
 
 [node name="ItemPickup2" parent="PickupTestContainer" unique_id=2020374457 instance=ExtResource("6_hq1ik")]
@@ -187,6 +200,10 @@ item_resource = ExtResource("12_2jcla")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6308365, 0.836851, 12.764793)
 item_resource = ExtResource("12_2jcla")
 
+[node name="ItemPickup28" parent="PickupTestContainer" unique_id=590857646 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.40217, 0.836851, 6.7240934)
+item_resource = ExtResource("13_m35m6")
+
 [node name="Label3D" type="Label3D" parent="PickupTestContainer" unique_id=1467005788]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.503726, 2.7926064, 7.64275)
 text = "Orbiting bullets"
@@ -214,12 +231,17 @@ text = "Bullets gain more
 speed and damage
 over time"
 
+[node name="Label3D7" type="Label3D" parent="PickupTestContainer" unique_id=427834759]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.381132, 2.7926064, 7.111761)
+text = "Bullets bounce to
+nearby enemies"
+
 [node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.220282, -6.7761936)
 collision_layer = 4
 
 [node name="Sprite3D" type="Sprite3D" parent="Dummy" unique_id=1766293515]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1.2885504, 0)
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0.03857732, 0)
 texture = ExtResource("8_66tet")
 
 [node name="HealthComponent" type="Node" parent="Dummy" unique_id=1572148838 node_paths=PackedStringArray("sprite")]
@@ -229,19 +251,19 @@ sprite = NodePath("../Sprite3D")
 metadata/_custom_type_script = "uid://cg410qpa350jb"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy" unique_id=998805099]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2034414, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.046531677, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Dummy2" type="CharacterBody3D" parent="." unique_id=353990815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.3978815)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2402552, -10.3978815)
 collision_layer = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dummy2" unique_id=1806792655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2034414, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.098537564, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Sprite3D" type="Sprite3D" parent="Dummy2" unique_id=1726521062]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1.2885504, 0)
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.013428569, 0)
 texture = ExtResource("8_66tet")
 
 [node name="HealthComponent" type="Node" parent="Dummy2" unique_id=1529918284 node_paths=PackedStringArray("sprite")]

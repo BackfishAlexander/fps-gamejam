@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bl2qgype3hi40"]
+
+[ext_resource type="Script" uid="uid://btjqh56vas00v" path="res://scripts/items/item_nodes/pierce_ricochet.gd" id="1_dc0rx"]
+
+[node name="BulletRicochet" type="Node3D" unique_id=422474123]
+script = ExtResource("1_dc0rx")
