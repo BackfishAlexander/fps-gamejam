@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qhfr7qpmt2uu"]
 
-[ext_resource type="AudioStream" uid="uid://du4n120g587cv" path="res://audio/temp-music.mp3" id="1_music"]
+[ext_resource type="AudioStream" uid="uid://cv40lfkwwmh2e" path="res://audio/music.ogg" id="1_m35m6"]
 [ext_resource type="PackedScene" uid="uid://dwp3c2cjkof46" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://bjqmcmq56fqj" path="res://scenes/equippable_pickup.tscn" id="3_pickup"]
 [ext_resource type="Resource" uid="uid://cimfrvrn7gftv" path="res://resources/equippables/gun.tres" id="4_gun"]
@@ -43,7 +43,8 @@ size = Vector3(1, 2.5, 0.1)
 [node name="MainScene" type="Node3D" unique_id=267587735]
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1296941742]
-stream = ExtResource("1_music")
+stream = ExtResource("1_m35m6")
+autoplay = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1112000152]
 environment = SubResource("Environment_1")
