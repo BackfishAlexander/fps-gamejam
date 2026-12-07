@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://1oj07glmqp32" path="res://resources/items/bullet_explode_chance.tres" id="9_671wp"]
 [ext_resource type="Resource" uid="uid://brjy8q868u4sj" path="res://resources/items/zigzag_bullets.tres" id="10_mo76n"]
 [ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
+[ext_resource type="Resource" uid="uid://ctbwit04oolwg" path="res://resources/items/orbiting_bullets.tres" id="11_42l1d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -41,7 +42,6 @@ size = Vector3(1, 2.5, 0.1)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1296941742]
 stream = ExtResource("1_music")
-autoplay = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1112000152]
 environment = SubResource("Environment_1")
@@ -105,6 +105,10 @@ item_resource = ExtResource("9_671wp")
 [node name="ItemPickup4" parent="PickupTestContainer" unique_id=893664563 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2934241, 0.5642967, 7.2554007)
 item_resource = ExtResource("10_mo76n")
+
+[node name="ItemPickup5" parent="PickupTestContainer" unique_id=1373127376 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.993859, 0.5642967, 7.2554007)
+item_resource = ExtResource("11_42l1d")
 
 [node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)

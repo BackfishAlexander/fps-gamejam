@@ -14,6 +14,7 @@ var speed: float
 var damage: float
 var health: float = 1.0
 var is_friendly: bool
+var is_invincible: bool
 
 var _bodies_hit: Array = []
 
@@ -23,6 +24,7 @@ func initialize(props: ProjectileProps):
 	damage = props.damage
 	health = StatManager.get_stat(Stat.Id.PIERCE, props.health)
 	is_friendly = props.is_friendly
+	is_invincible = props.is_invincible
 	
 func _ready() -> void:
 	if body:
@@ -33,7 +35,8 @@ func _ready() -> void:
 	else:
 		shape_cast.set_collision_mask_value(CollisionLayer.PLAYERS, true)
 	
-	look_at(global_position + direction)
+	if global_position != global_position + direction:
+		look_at(global_position + direction)
 
 func _physics_process(delta: float) -> void:
 	var movement = (direction * speed) * delta
@@ -58,11 +61,12 @@ func _hit_body(node: Node3D):
 		AudioManager.play_world_sfx(global_position, hit_sfx, 0.8, 1.2)
 		
 		health_component.take_damage(damage)
-		health -= 1
+		health -= 1 if !is_invincible else 0
 		if health <= 0:
 			_destroy_self()
 	
 	if node is StaticBody3D:
+		if is_invincible: return
 		world_hit.emit()
 		hit.emit()
 		_destroy_self()

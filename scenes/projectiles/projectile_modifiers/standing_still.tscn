@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b6ajydqll5sle"]
+
+[ext_resource type="Script" uid="uid://bbxlx1wgtynt8" path="res://scripts/projectiles/projectile_modifiers/standing_still.gd" id="1_byl7m"]
+
+[node name="StandingStill" type="Node3D" unique_id=925612100]
+script = ExtResource("1_byl7m")

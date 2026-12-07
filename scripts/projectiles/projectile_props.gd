@@ -6,3 +6,4 @@ extends Node
 @export var damage: float
 @export var is_friendly: bool
 @export var health: float = 1.0
+@export var is_invincible: bool = false

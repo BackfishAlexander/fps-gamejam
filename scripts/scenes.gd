@@ -1,0 +1,8 @@
+# Decided to create a global scenes script instead of preload everywhere
+extends Node
+
+const PROJECTILE: PackedScene = preload("res://scenes/projectiles/projectile.tscn")
+
+# ProjectileModifiers in here for now as well, can move to a separate script later
+const MODIFIER_STANDING_STILL: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/standing_still.tscn")
+const MODIFIER_CAN_REPEATEDLY_HIT: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/can_repeatedly_hit.tscn")

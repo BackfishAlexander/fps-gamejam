@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2eo03w4dee83"]
+
+[ext_resource type="Script" uid="uid://cwa0byjopidyv" path="res://scripts/items/item_nodes/orbiting_bullets.gd" id="1_kma6s"]
+[ext_resource type="PackedScene" uid="uid://csrybf2w078sc" path="res://scenes/projectiles/projectile_bodies/normal_bullet.tscn" id="2_hsp5h"]
+
+[node name="OrbitingBullets" type="Node3D" unique_id=1929058968]
+script = ExtResource("1_kma6s")
+projectile_body = ExtResource("2_hsp5h")
