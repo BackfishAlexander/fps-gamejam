@@ -15,6 +15,7 @@ var damage: float
 var health: float = 1.0
 var is_friendly: bool
 var is_invincible: bool
+var lifetime_left: float
 
 var _bodies_hit: Array = []
 
@@ -25,6 +26,7 @@ func initialize(props: ProjectileProps):
 	health = StatManager.get_stat(Stat.Id.PIERCE, props.health)
 	is_friendly = props.is_friendly
 	is_invincible = props.is_invincible
+	lifetime_left = props.lifetime_seconds
 	
 func _ready() -> void:
 	if body:
@@ -39,6 +41,10 @@ func _ready() -> void:
 		look_at(global_position + direction)
 
 func _physics_process(delta: float) -> void:
+	lifetime_left -= delta
+	if lifetime_left <= 0:
+		_destroy_self()
+		
 	var movement = (direction * speed) * delta
 	
 	if _shapecast_is_colliding(movement):
