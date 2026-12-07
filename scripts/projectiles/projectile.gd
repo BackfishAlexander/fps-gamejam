@@ -70,7 +70,7 @@ func _hit_body(node: Node3D):
 		AudioManager.play_world_sfx(global_position, hit_sfx, 0.8, 1.2)
 		
 		health_component.take_damage(damage)
-		health -= 1 if !is_invincible else 0
+		health -= 1
 		if health <= 0:
 			_destroy_self()
 	
@@ -83,6 +83,7 @@ func _hit_body(node: Node3D):
 	_bodies_hit.append(node)
 
 func _destroy_self() -> void:
+	if is_invincible: return
 	queue_free()
 
 func _shapecast_is_colliding(movement: Vector3) -> bool:
