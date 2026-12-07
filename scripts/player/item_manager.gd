@@ -28,6 +28,7 @@ func _add_item_node(item_resource: ItemResource) -> void:
 		var new_amount = _stack_count[item_name].amount + 1
 		_stack_count[item_name].amount = new_amount
 		_stack_count[item_name].item_node.stack_count = new_amount
+		_stack_count[item_name].item_node._apply_effect()
 	
 	else:
 		add_child(item_node)

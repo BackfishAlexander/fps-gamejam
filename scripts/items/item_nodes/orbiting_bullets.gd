@@ -21,6 +21,7 @@ func _spawn_projectiles() -> void:
 			child.queue_free() # Resetting per pickup to properly spawn them
 	
 	var amount: int = stack_count * 2
+	print(amount)
 	for i in amount:
 		var angle_rad: float = TAU * i / amount
 		var spawn_pos = Vector3(cos(angle_rad), 0.0, sin(angle_rad)) * radius
