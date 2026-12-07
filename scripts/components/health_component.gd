@@ -1,6 +1,8 @@
 class_name HealthComponent
 extends Node
 
+signal has_died
+
 @export var health: float = 100.0
 @export var sprite: Sprite3D
 var _hit_splash_seconds: float = 0.1
@@ -15,7 +17,7 @@ func take_damage(amount: float):
 		_play_hit_flash(sprite)
 
 func _die() -> void:
-	pass
+	has_died.emit()
 
 func _play_hit_flash(flash_sprite: Sprite3D) -> void:
 	flash_sprite.modulate = Color.RED
