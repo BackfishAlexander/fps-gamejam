@@ -33,5 +33,5 @@ func _shoot() -> void:
 		10,
 		20,
 		true,
-		2
+		1
 	)

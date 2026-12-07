@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://1oj07glmqp32"]
+
+[ext_resource type="PackedScene" uid="uid://b3ns2sdoh321e" path="res://scenes/item_nodes/bullet_explode_chance.tscn" id="1_oulsw"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_xdn0j"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_8xq3q"]
+
+[resource]
+script = ExtResource("1_xdn0j")
+item_name = "Exploding Bullets"
+item_description = "Bullets have a +10% chance to explode on impact"
+item_sprite = ExtResource("2_8xq3q")
+item_node = ExtResource("1_oulsw")
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

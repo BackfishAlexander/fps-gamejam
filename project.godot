@@ -25,6 +25,7 @@ StatManager="*uid://c5qhwuu2f2y2a"
 CollisionLayer="*uid://c2vb56qyqv6lt"
 Effects="*uid://84ahugt1x3gs"
 AudioManager="*uid://c22syrdfpwnr0"
+ProjectileSignals="*uid://dqeqvwpjnpjfd"
 
 [display]
 
@@ -93,6 +94,8 @@ common/physics_interpolation=true
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=true

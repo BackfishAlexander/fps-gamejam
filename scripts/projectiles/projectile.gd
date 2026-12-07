@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 
 func _hit_body(node: Node3D):
 	if node in _bodies_hit: return
+	ProjectileSignals.bullet_hit.emit(node, global_position)
 	
 	if node is CharacterBody3D:
 		body_hit.emit()

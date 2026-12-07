@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://ctpsg151a75ge"]
+
+[ext_resource type="Texture2D" uid="uid://b6fk0tkn1xo06" path="res://textures/items/boot.png" id="1_fj6ot"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_mdloo"]
+
+[resource]
+script = ExtResource("1_mdloo")
+item_name = "Boot"
+item_description = "+10% Movement Speed"
+item_sprite = ExtResource("1_fj6ot")
+stat_id = 1
+stat_amount = 1.1
+stat_is_multiplier = true
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

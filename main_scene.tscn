@@ -6,9 +6,11 @@
 [ext_resource type="Resource" uid="uid://cimfrvrn7gftv" path="res://resources/equippables/gun.tres" id="4_gun"]
 [ext_resource type="Resource" uid="uid://cxsvjow5glj03" path="res://resources/equippables/cig.tres" id="5_cig"]
 [ext_resource type="PackedScene" uid="uid://yujqabvl0mex" path="res://scenes/item_pickup.tscn" id="6_hq1ik"]
-[ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/test_item.tres" id="7_nfk4m"]
+[ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/pierce.tres" id="7_nfk4m"]
 [ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="8_66tet"]
+[ext_resource type="Resource" uid="uid://ctpsg151a75ge" path="res://resources/items/speed.tres" id="8_qwutr"]
 [ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="9_7ycvg"]
+[ext_resource type="Resource" uid="uid://1oj07glmqp32" path="res://resources/items/bullet_explode_chance.tres" id="9_671wp"]
 [ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
@@ -91,7 +93,11 @@ item_resource = ExtResource("7_nfk4m")
 
 [node name="ItemPickup2" parent="." unique_id=2020374457 instance=ExtResource("6_hq1ik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 5.8739967)
-item_resource = ExtResource("7_nfk4m")
+item_resource = ExtResource("8_qwutr")
+
+[node name="ItemPickup3" parent="." unique_id=1499694976 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5642967, 7.2554007)
+item_resource = ExtResource("9_671wp")
 
 [node name="Dummy" type="CharacterBody3D" parent="." unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.7761936)
