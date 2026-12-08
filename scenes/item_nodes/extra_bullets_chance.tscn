@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bm87ftd0wlhg6"]
+
+[ext_resource type="Script" uid="uid://dqdcxxcttymj6" path="res://scripts/items/item_nodes/extra_bullets_chance.gd" id="1_ocvu6"]
+
+[node name="ExtraBulletsChance" type="Node3D" unique_id=1346958659]
+script = ExtResource("1_ocvu6")

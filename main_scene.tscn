@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://c8m2vcyerrf22" path="res://resources/items/bullet_damage_speed_over_time.tres" id="12_2jcla"]
 [ext_resource type="Resource" uid="uid://dug6xx5vp5pxq" path="res://resources/items/pierce_ricochet.tres" id="13_m35m6"]
 [ext_resource type="Texture2D" uid="uid://cp7nkjj2bljv0" path="res://textures/spritesheets/goblin_spritesheet2.png" id="14_u0ygc"]
+[ext_resource type="Resource" uid="uid://b5mnvigxyolg3" path="res://resources/items/extra_bullets_chance.tres" id="16_84odl"]
 [ext_resource type="Script" uid="uid://c1ac4hshclgi7" path="res://scripts/ui/ui_container.gd" id="18_6jybn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
@@ -358,6 +359,18 @@ item_resource = ExtResource("12_2jcla")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.197817, 0.836851, -5.684047)
 item_resource = ExtResource("13_m35m6")
 
+[node name="ItemPickup29" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1671761998 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11.11977, 0.836851, -8.742645)
+item_resource = ExtResource("16_84odl")
+
+[node name="ItemPickup30" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1708032748 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.817308, 0.836851, -8.742645)
+item_resource = ExtResource("16_84odl")
+
+[node name="ItemPickup31" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1051371359 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.699903, 0.836851, -8.742645)
+item_resource = ExtResource("16_84odl")
+
 [node name="Label3D" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1467005788]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9.12351, 2.7926064, -3.5206006)
 text = "Orbiting bullets"
@@ -389,6 +402,11 @@ over time"
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.585485, 2.0314717, -5.663009)
 text = "Bullets bounce to
 nearby enemies"
+
+[node name="Label3D8" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=723401082]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.500853, 2.2389917, -8.690782)
+text = "Chance to fire
+extra bullets"
 
 [node name="Dummy" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.220282, -6.7761936)

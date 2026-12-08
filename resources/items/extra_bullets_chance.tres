@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://b5mnvigxyolg3"]
+
+[ext_resource type="PackedScene" uid="uid://bm87ftd0wlhg6" path="res://scenes/item_nodes/extra_bullets_chance.tscn" id="1_f0yym"]
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_rr3sf"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_xn0y7"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_xn0y7"]
+
+[resource]
+script = ExtResource("1_rr3sf")
+item_name = "More bullets!"
+item_description = "Chance to fire extra bullets"
+item_sprite = ExtResource("1_xn0y7")
+item_node = ExtResource("1_f0yym")
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

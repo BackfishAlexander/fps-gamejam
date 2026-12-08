@@ -1,5 +1,7 @@
 extends Node
 
+signal projectile_spawned(projectile: Projectile)
+
 var _modifiers: Array[ProjectileModifier] = []
 
 func add_modifier(modifier: ProjectileModifier) -> void:
@@ -15,3 +17,5 @@ func spawn_projectile(projectile: Projectile, position: Vector3) -> void:
 	
 	World.instance.add_child(projectile)
 	projectile.global_position = position
+	
+	projectile_spawned.emit(projectile)
