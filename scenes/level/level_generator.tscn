@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dg6qhfxvat2lx"]
+
+[ext_resource type="Script" uid="uid://b4lkenmdrpcij" path="res://scripts/level/level_generator.gd" id="1_gen"]
+[ext_resource type="Texture2D" uid="uid://852u621vr8jf" path="res://textures/map_sprites/Sprite-0003.png" id="2_dxhgk"]
+[ext_resource type="Resource" path="res://resources/levels/dungeon_palette.tres" id="2_palette"]
+
+[node name="LevelGenerator" type="Node3D" unique_id=1853466945]
+script = ExtResource("1_gen")
+source_texture = ExtResource("2_dxhgk")
+palette = ExtResource("2_palette")

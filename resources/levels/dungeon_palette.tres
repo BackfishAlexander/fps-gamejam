@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelPalette" format=3]
+
+[ext_resource type="Script" path="res://scripts/level/level_palette.gd" id="1_palette"]
+[ext_resource type="Texture2D" uid="uid://c7arltey1srsr" path="res://textures/environment_sprites/wall_stone_brick.png" id="2_wall_brick"]
+[ext_resource type="Texture2D" uid="uid://bonwbwrelesdh" path="res://textures/environment_sprites/wall_stone_moss.png" id="3_wall_moss"]
+[ext_resource type="Texture2D" uid="uid://frpcji7ndl5a" path="res://textures/environment_sprites/wall_iron_grate.png" id="4_wall_grate"]
+[ext_resource type="Texture2D" uid="uid://dfkn82eb2c1wo" path="res://textures/environment_sprites/ceiling_moss_slab.png" id="5_moss_slab"]
+[ext_resource type="Texture2D" uid="uid://c7edmoiimoqcp" path="res://textures/environment_sprites/ceiling_stone_vault.png" id="6_stone_vault"]
+[ext_resource type="Texture2D" uid="uid://p5fbdmpxklsd" path="res://textures/environment_sprites/ceiling_timber_beams.png" id="7_timber_beams"]
+[ext_resource type="Texture2D" uid="uid://bsvobjhgo3lix" path="res://textures/environment_sprites/ceiling_iron_grate.png" id="8_iron_grate"]
+
+[resource]
+script = ExtResource("1_palette")
+wall_textures = Array[Texture2D]([ExtResource("2_wall_brick"), ExtResource("3_wall_moss"), ExtResource("4_wall_grate")])
+floor_textures = Array[Texture2D]([ExtResource("5_moss_slab"), ExtResource("6_stone_vault")])
+ceiling_textures = Array[Texture2D]([ExtResource("6_stone_vault"), ExtResource("7_timber_beams"), ExtResource("8_iron_grate"), ExtResource("5_moss_slab")])
+variant_chance = 0.28
