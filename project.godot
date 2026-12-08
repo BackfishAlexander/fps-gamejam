@@ -33,6 +33,7 @@ Scenes="*uid://dddy5b36yaksb"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_height"
+window/stretch/scale_mode="integer"
 
 [input]
 
