@@ -29,7 +29,6 @@ sky_material = SubResource("ProceduralSkyMaterial_1")
 background_mode = 2
 sky = SubResource("Sky_1")
 tonemap_mode = 2
-fog_enabled = true
 fog_light_color = Color(0.89650625, 0.0004703337, 0.8608258, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
