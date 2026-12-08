@@ -1,5 +1,5 @@
 class_name World
-extends SubViewport
+extends Node3D
 
 static var instance: World
 

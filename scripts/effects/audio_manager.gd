@@ -7,7 +7,7 @@ func play_world_sfx(
 	max_pitch: float = 1.0
 ):
 	var audio_player: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-	get_tree().current_scene.add_child(audio_player)
+	World.instance.add_child(audio_player)
 	
 	audio_player.stream = soundeffect
 	audio_player.global_position = global_position

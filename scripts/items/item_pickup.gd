@@ -37,7 +37,7 @@ func _show_popup() -> void:
 	assert(instance != null, "interact_popup must be an InteractPopup.")
 	instance.label_message = _pickup_message
 	_popup_instance = instance
-	get_tree().current_scene.add_child(instance)
+	UI.instance.add_child(instance)
 
 func _hide_popup() -> void:
 	if is_instance_valid(_popup_instance):

@@ -1,5 +1,5 @@
 class_name PickupInfo
-extends CanvasLayer
+extends Control
 
 signal queue_item_added
 

@@ -1,0 +1,707 @@
+[gd_scene format=3 uid="uid://qhfr7qpmt2uu"]
+
+[ext_resource type="Script" uid="uid://bmnoo72ucbp20" path="res://scripts/world.gd" id="1_6jybn"]
+[ext_resource type="PackedScene" uid="uid://bdc65svpqtjm" path="res://scenes/level/Levels/test_dungeon.tscn" id="1_7th4q"]
+[ext_resource type="AudioStream" uid="uid://cv40lfkwwmh2e" path="res://audio/music.ogg" id="1_m35m6"]
+[ext_resource type="PackedScene" uid="uid://dwp3c2cjkof46" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bjqmcmq56fqj" path="res://scenes/equippable_pickup.tscn" id="3_pickup"]
+[ext_resource type="Resource" uid="uid://cimfrvrn7gftv" path="res://resources/equippables/gun.tres" id="4_gun"]
+[ext_resource type="Resource" uid="uid://cxsvjow5glj03" path="res://resources/equippables/cig.tres" id="5_cig"]
+[ext_resource type="PackedScene" uid="uid://yujqabvl0mex" path="res://scenes/item_pickup.tscn" id="6_hq1ik"]
+[ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/pierce.tres" id="7_nfk4m"]
+[ext_resource type="Resource" uid="uid://ctpsg151a75ge" path="res://resources/items/speed.tres" id="8_qwutr"]
+[ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="9_7ycvg"]
+[ext_resource type="Resource" uid="uid://1oj07glmqp32" path="res://resources/items/bullet_explode_chance.tres" id="9_671wp"]
+[ext_resource type="Resource" uid="uid://brjy8q868u4sj" path="res://resources/items/zigzag_bullets.tres" id="10_mo76n"]
+[ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
+[ext_resource type="Resource" uid="uid://ctbwit04oolwg" path="res://resources/items/orbiting_bullets.tres" id="11_42l1d"]
+[ext_resource type="Resource" uid="uid://c8m2vcyerrf22" path="res://resources/items/bullet_damage_speed_over_time.tres" id="12_2jcla"]
+[ext_resource type="Resource" uid="uid://dug6xx5vp5pxq" path="res://resources/items/pierce_ricochet.tres" id="13_m35m6"]
+[ext_resource type="Texture2D" uid="uid://cp7nkjj2bljv0" path="res://textures/spritesheets/goblin_spritesheet2.png" id="14_u0ygc"]
+[ext_resource type="Script" uid="uid://c1ac4hshclgi7" path="res://scripts/ui/ui_container.gd" id="18_6jybn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.89650625, 0.0004703337, 0.8608258, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.28, 0.3, 0.33, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(30, 1, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7th4q"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jybn"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84odl"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak604"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vimvf"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghshe"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv2he"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5smuj"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5ved"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv3aw"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7u2a"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijoax"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8kkg"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh4yk"]
+atlas = ExtResource("14_u0ygc")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lgns8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7th4q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jybn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84odl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak604")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vimvf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghshe")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv2he")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5smuj")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5ved")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv3aw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7u2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijoax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8kkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh4yk")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5hio4"]
+radius = 0.56103516
+height = 1.4570313
+
+[node name="MainScene" type="Control" unique_id=792390431]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1357325231]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="World" type="SubViewport" parent="SubViewportContainer" unique_id=1442996563]
+handle_input_locally = false
+size = Vector2i(576, 324)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="SubViewportContainer/World" unique_id=375461581]
+script = ExtResource("1_6jybn")
+
+[node name="LevelLoader" parent="SubViewportContainer/World/World" unique_id=1509733233 instance=ExtResource("1_7th4q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.114068, -0.06004429, -139.53864)
+
+[node name="Music" type="AudioStreamPlayer" parent="SubViewportContainer/World/World" unique_id=1296941742]
+stream = ExtResource("1_m35m6")
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/World/World" unique_id=1112000152]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/World/World" unique_id=64433586]
+transform = Transform3D(0.8660253, -0.35355332, 0.35355374, 0, 0.70710725, 0.7071064, -0.50000024, -0.61237204, 0.61237276, 0, 6, 0)
+shadow_enabled = true
+
+[node name="TestLevel" type="Node3D" parent="SubViewportContainer/World/World" unique_id=1874031437]
+
+[node name="Floor" type="StaticBody3D" parent="SubViewportContainer/World/World/TestLevel" unique_id=1614350896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/TestLevel/Floor" unique_id=251062384]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/World/World/TestLevel/Floor" unique_id=1739125080]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="GunPickup" parent="SubViewportContainer/World/World/TestLevel" unique_id=383364243 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.25, -3)
+data = ExtResource("4_gun")
+
+[node name="GunPickup2" parent="SubViewportContainer/World/World/TestLevel" unique_id=1051569834 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.691115, 0.25, -3)
+data = ExtResource("4_gun")
+
+[node name="GunPickup3" parent="SubViewportContainer/World/World/TestLevel" unique_id=595087121 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8590283, 0.25, -3)
+data = ExtResource("4_gun")
+
+[node name="CigPickup" parent="SubViewportContainer/World/World/TestLevel" unique_id=541335746 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.25, -3)
+data = ExtResource("5_cig")
+
+[node name="CigPickup2" parent="SubViewportContainer/World/World/TestLevel" unique_id=1802547006 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0193834, 0.25, -3)
+data = ExtResource("5_cig")
+
+[node name="CigPickup3" parent="SubViewportContainer/World/World/TestLevel" unique_id=1264748625 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6384416, 0.25, -3)
+data = ExtResource("5_cig")
+
+[node name="Player" parent="SubViewportContainer/World/World" unique_id=1017654283 instance=ExtResource("2_player")]
+
+[node name="PickupTestContainer" type="Node3D" parent="SubViewportContainer/World/World" unique_id=1640916150]
+
+[node name="ItemPickup" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=411261827 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3211136, 0.836851, 0.9923043)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup27" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1423831758 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3211136, 0.836851, 2.1083846)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup26" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=800426473 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3211136, 0.836851, 4.1743283)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup25" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1803520374 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3211136, 0.836851, 6.5621343)
+item_resource = ExtResource("7_nfk4m")
+
+[node name="ItemPickup2" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=2020374457 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5654254, 0.836851, 7.0429583)
+item_resource = ExtResource("8_qwutr")
+
+[node name="ItemPickup3" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1499694976 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5642967, 7.2554007)
+item_resource = ExtResource("9_671wp")
+
+[node name="ItemPickup4" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=893664563 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2934241, 0.5642967, 6.5537796)
+item_resource = ExtResource("10_mo76n")
+
+[node name="ItemPickup5" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1373127376 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.736161, 0.5642967, -1.0941412)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup6" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=316216627 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.736161, 0.5642967, -2.9056265)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup7" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1492814285 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.736161, 0.5642967, -4.4593277)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup8" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=523922555 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.206815, 0.5642967, -0.9503958)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup9" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1102845758 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.268961, 0.5642967, -2.6938164)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup10" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=689025485 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.1921625, 0.5642967, -4.4593277)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup11" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1143079384 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.019916, 0.5642967, -6.018647)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup12" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=2019113956 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.736161, 0.5642967, -6.010665)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup13" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=894417373 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.286948, 0.6641314, -1.2662909)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup14" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=125645682 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.286948, 0.6641314, -3.0777762)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup15" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=224091723 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.286948, 0.6641314, -4.6314774)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup16" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=87122627 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.757602, 0.6641314, -1.1225455)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup17" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=2035860197 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.819749, 0.6641314, -2.8659654)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup18" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1798476801 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.7429495, 0.6641314, -4.631478)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup19" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1990159268 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.570703, 0.6641314, -6.190798)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup20" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=331168290 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.286948, 0.6641314, -6.1828136)
+item_resource = ExtResource("11_42l1d")
+
+[node name="ItemPickup21" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=713817339 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.3018193, 0.836851, -2.757291)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup22" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1213391076 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.866679, 0.836851, -2.7572913)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup23" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=577478428 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.891746, 0.836851, -2.7572913)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup24" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=528123579 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.34252, 0.836851, -2.7572913)
+item_resource = ExtResource("12_2jcla")
+
+[node name="ItemPickup28" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=590857646 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.197817, 0.836851, -5.684047)
+item_resource = ExtResource("13_m35m6")
+
+[node name="Label3D" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1467005788]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9.12351, 2.7926064, -3.5206006)
+text = "Orbiting bullets"
+
+[node name="Label3D2" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=334503310]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.2684197, 2.108386, 6.888687)
+text = "Zigzag!"
+
+[node name="Label3D3" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1467328333]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.033266068, 2.3754945, 7.590308)
+text = "Bullet Explode Chance"
+
+[node name="Label3D4" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1411916604]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.610572, 2.336598, 7.111761)
+text = "+10% speed
+(ignore small boot lol)"
+
+[node name="Label3D5" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=897240096]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.316082, 2.7926064, 1.379972)
+text = "+1 Pierce"
+
+[node name="Label3D6" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=758119158]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.689487, 2.2389917, -2.6953595)
+text = "Bullets gain more
+speed and damage
+over time"
+
+[node name="Label3D7" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=427834759]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.585485, 2.0314717, -5.663009)
+text = "Bullets bounce to
+nearby enemies"
+
+[node name="Dummy" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=641446311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.220282, -6.7761936)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy" unique_id=677838034]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.14656445
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy" unique_id=1572148838 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy" unique_id=998805099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy2" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1333224310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5514863, 1.220282, -9.20933)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy2" unique_id=1436185960]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy2" unique_id=326487719 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy2" unique_id=880320918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy3" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1765172341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4406812, 1.220282, -9.20933)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy3" unique_id=1089503309]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy3" unique_id=1165066231 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy3" unique_id=2042499070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy4" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1207944132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8185735, 1.220282, -9.20933)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy4" unique_id=335022359]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy4" unique_id=21887618 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy4" unique_id=470328948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy5" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=118823108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1089725, 1.220282, -9.20933)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy5" unique_id=1446627539]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy5" unique_id=839787000 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy5" unique_id=1372160149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy6" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1341848017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.532974, 1.220282, -10.542751)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy6" unique_id=894110976]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy6" unique_id=1762834064 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy6" unique_id=673058101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy7" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1767936981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2148037, 1.220282, -10.542751)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy7" unique_id=949938276]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy7" unique_id=248111741 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy7" unique_id=1115384568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy8" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1760845811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1888688, 1.220282, -10.542751)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy8" unique_id=939649968]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy8" unique_id=688117292 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy8" unique_id=890638312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy9" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=973366397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9805965, 1.220282, -11.380636)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy9" unique_id=178249450]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy9" unique_id=1101973006 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy9" unique_id=27347678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy10" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1449345963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9201927, 1.220282, -11.507837)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy10" unique_id=1847140902]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy10" unique_id=127165571 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy10" unique_id=656076104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy11" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=457972071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9201927, 1.220282, -7.9457445)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy11" unique_id=710050615]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy11" unique_id=1506432064 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy11" unique_id=1375131543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy12" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1395719381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3710613, 1.220282, -7.9457445)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy12" unique_id=954824075]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy12" unique_id=1741949451 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy12" unique_id=478225693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="Dummy13" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=1719941393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0717456, 1.220282, -7.9457445)
+collision_layer = 4
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/World/World/Dummy13" unique_id=1394088713]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, -0.4495772, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_lgns8")
+animation = &"idle"
+autoplay = "walking"
+frame_progress = 0.87262714
+
+[node name="HealthComponent" type="Node" parent="SubViewportContainer/World/World/Dummy13" unique_id=2012621805 node_paths=PackedStringArray("sprite")]
+script = ExtResource("9_7ycvg")
+health = 10000.0
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/World/World/Dummy13" unique_id=1720974829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
+shape = SubResource("CapsuleShape3D_5hio4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=103645126]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=243617687]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("18_6jybn")
+metadata/_edit_use_anchors_ = true
+
+[node name="PickupInfoContainer" type="Control" parent="CanvasLayer/UI" unique_id=640108630]
+anchors_preset = 0
+script = ExtResource("10_wr18j")
