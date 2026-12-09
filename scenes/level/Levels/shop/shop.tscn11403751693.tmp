@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://jneqlapifvuo"]
+
+[ext_resource type="Script" uid="uid://baeyrnkpn3vep" path="res://scripts/level/shop/shop.gd" id="1_6edgr"]
+[ext_resource type="PackedScene" uid="uid://bes41vufkc61d" path="res://scenes/price_pickup.tscn" id="2_2gd5v"]
+[ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/pierce.tres" id="3_4a6v8"]
+
+[node name="Shop" type="Node3D" unique_id=98519222]
+script = ExtResource("1_6edgr")
+
+[node name="PricePickup" parent="." unique_id=1361102058 instance=ExtResource("2_2gd5v")]
+resource = ExtResource("3_4a6v8")

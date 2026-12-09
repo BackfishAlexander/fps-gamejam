@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EquippableDatabase" format=3 uid="uid://csxqai7p6bqu3"]
+
+[ext_resource type="Script" uid="uid://k0shiqc5ne71" path="res://scripts/equippables/equippable_data.gd" id="1_40odd"]
+[ext_resource type="Resource" uid="uid://cxsvjow5glj03" path="res://resources/equippables/cig.tres" id="2_einrl"]
+[ext_resource type="Script" uid="uid://dgasivnjoxs67" path="res://scripts/items/equippable_database.gd" id="2_mm5bl"]
+[ext_resource type="Resource" uid="uid://cimfrvrn7gftv" path="res://resources/equippables/gun.tres" id="3_s2wda"]
+
+[resource]
+script = ExtResource("2_mm5bl")
+data = Array[ExtResource("1_40odd")]([ExtResource("2_einrl"), ExtResource("3_s2wda")])
+metadata/_custom_type_script = "uid://dgasivnjoxs67"

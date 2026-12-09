@@ -1,3 +1,4 @@
+class_name ItemPickup
 extends Node3D
 
 @export var item_resource: ItemResource

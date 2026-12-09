@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDatabase" format=3 uid="uid://dy3x0fnslbl6f"]
+
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_yiash"]
+[ext_resource type="Resource" uid="uid://c8m2vcyerrf22" path="res://resources/items/bullet_damage_speed_over_time.tres" id="2_71ybj"]
+[ext_resource type="Script" uid="uid://cpw6ajs0w80nd" path="res://scripts/items/item_database.gd" id="2_bb8ke"]
+[ext_resource type="Resource" uid="uid://1oj07glmqp32" path="res://resources/items/bullet_explode_chance.tres" id="3_y47vy"]
+[ext_resource type="Resource" uid="uid://b5mnvigxyolg3" path="res://resources/items/extra_bullets_chance.tres" id="4_entfj"]
+[ext_resource type="Resource" uid="uid://dlhq78h21qrxu" path="res://resources/items/increase_luck.tres" id="5_gdpsv"]
+[ext_resource type="Resource" uid="uid://ctbwit04oolwg" path="res://resources/items/orbiting_bullets.tres" id="6_tu33p"]
+[ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/pierce.tres" id="7_lxw4j"]
+[ext_resource type="Resource" uid="uid://dug6xx5vp5pxq" path="res://resources/items/pierce_ricochet.tres" id="8_tnqy6"]
+[ext_resource type="Resource" uid="uid://6p2jpffaglpn" path="res://resources/items/ricochet_off_walls.tres" id="9_xbxdm"]
+[ext_resource type="Resource" uid="uid://ctpsg151a75ge" path="res://resources/items/speed.tres" id="10_4dcbb"]
+[ext_resource type="Resource" uid="uid://brjy8q868u4sj" path="res://resources/items/zigzag_bullets.tres" id="11_inbsd"]
+
+[resource]
+script = ExtResource("2_bb8ke")
+data = Array[ExtResource("1_yiash")]([ExtResource("2_71ybj"), ExtResource("3_y47vy"), ExtResource("4_entfj"), ExtResource("5_gdpsv"), ExtResource("6_tu33p"), ExtResource("7_lxw4j"), ExtResource("8_tnqy6"), ExtResource("9_xbxdm"), ExtResource("10_4dcbb"), ExtResource("11_inbsd")])
+metadata/_custom_type_script = "uid://cpw6ajs0w80nd"

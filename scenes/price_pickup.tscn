@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bes41vufkc61d"]
+
+[ext_resource type="Script" uid="uid://dxsarti4k127t" path="res://scripts/price_pickup.gd" id="1_8cm7i"]
+[ext_resource type="PackedScene" uid="uid://dw87qs1qrvgf5" path="res://scenes/components/player_detector.tscn" id="2_r87nh"]
+
+[node name="PricePickup" type="Node3D" unique_id=1361102058]
+script = ExtResource("1_8cm7i")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=862680008]
+
+[node name="PlayerDetector" parent="." unique_id=910019522 instance=ExtResource("2_r87nh")]

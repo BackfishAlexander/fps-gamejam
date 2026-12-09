@@ -29,6 +29,8 @@ ProjectileSignals="*uid://dqeqvwpjnpjfd"
 ProjectileManager="*uid://bj8xif4ky4s3v"
 Scenes="*uid://dddy5b36yaksb"
 Rng="*uid://d3m14l8hprox6"
+Database="*uid://dc4l2bcpr16k3"
+Currency="*uid://bl3pwbrsailsf"
 
 [display]
 

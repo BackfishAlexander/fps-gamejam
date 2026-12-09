@@ -2,6 +2,8 @@
 extends Node
 
 const PROJECTILE: PackedScene = preload("res://scenes/projectiles/projectile.tscn")
+const ITEM_PICKUP: PackedScene = preload("res://scenes/item_pickup.tscn")
+const EQUIPPABLE_PICKUP: PackedScene = preload("res://scenes/equippable_pickup.tscn")
 
 # ProjectileModifiers in here for now as well, can move to a separate script later
 const MODIFIER_STANDING_STILL: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/standing_still.tscn")

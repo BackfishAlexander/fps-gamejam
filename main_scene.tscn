@@ -22,6 +22,9 @@
 [ext_resource type="Resource" uid="uid://6p2jpffaglpn" path="res://resources/items/ricochet_off_walls.tres" id="17_ak604"]
 [ext_resource type="Script" uid="uid://c1ac4hshclgi7" path="res://scripts/ui/ui_container.gd" id="18_6jybn"]
 [ext_resource type="Resource" uid="uid://dlhq78h21qrxu" path="res://resources/items/increase_luck.tres" id="18_vimvf"]
+[ext_resource type="PackedScene" uid="uid://bes41vufkc61d" path="res://scenes/price_pickup.tscn" id="21_ghshe"]
+[ext_resource type="PackedScene" uid="uid://jneqlapifvuo" path="res://scenes/level/Levels/shop/shop.tscn" id="22_5smuj"]
+[ext_resource type="Script" uid="uid://bwib2f3debmui" path="res://scripts/ui/currency.gd" id="24_fv2he"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -163,6 +166,9 @@ animations = [{
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5hio4"]
 radius = 0.56103516
 height = 1.4570313
+
+[sub_resource type="Theme" id="Theme_4a6v8"]
+default_font_size = 24
 
 [node name="MainScene" type="Control" unique_id=792390431]
 layout_mode = 3
@@ -743,6 +749,20 @@ metadata/_custom_type_script = "uid://cg410qpa350jb"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5273992, 0)
 shape = SubResource("CapsuleShape3D_5hio4")
 
+[node name="PricePickup" parent="SubViewportContainer/World/World" unique_id=1361102058 instance=ExtResource("21_ghshe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7963464, -4.184917)
+
+[node name="ShopContainer" type="Node3D" parent="SubViewportContainer/World/World" unique_id=1038848791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80585766, 0)
+
+[node name="Label3D" type="Label3D" parent="SubViewportContainer/World/World/ShopContainer" unique_id=1834018856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7798162, 1.4841259, -14.258875)
+text = "Shop
+(random items)"
+
+[node name="Shop" parent="SubViewportContainer/World/World/ShopContainer" unique_id=98519222 instance=ExtResource("22_5smuj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0313251, 0.62812114, -15.66356)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=103645126]
 
 [node name="UI" type="Control" parent="CanvasLayer" unique_id=243617687]
@@ -759,3 +779,13 @@ metadata/_edit_use_anchors_ = true
 [node name="PickupInfoContainer" type="Control" parent="CanvasLayer/UI" unique_id=640108630]
 anchors_preset = 0
 script = ExtResource("10_wr18j")
+
+[node name="TopBar" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=1425755068]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Currency" type="Label" parent="CanvasLayer/UI/TopBar" unique_id=1679801797]
+layout_mode = 2
+theme = SubResource("Theme_4a6v8")
+script = ExtResource("24_fv2he")
