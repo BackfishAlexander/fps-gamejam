@@ -170,6 +170,7 @@ func _play_idle() -> void:
 
 func _play_sfx(stream: AudioStream) -> void:
 	if stream != null and _sfx_player != null:
+		_sfx_player.pitch_scale = randf_range(1 - data.random_pitch_offset, 1 + data.random_pitch_offset)
 		_sfx_player.stream = stream
 		_sfx_player.play()
 

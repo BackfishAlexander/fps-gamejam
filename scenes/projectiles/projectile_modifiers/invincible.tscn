@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://i14yaqsuura0"]
+
+[ext_resource type="Script" uid="uid://daomee4bf2lfu" path="res://scripts/projectiles/projectile_modifiers/invincible.gd" id="1_pcjl0"]
+
+[node name="Invincible" type="Node3D" unique_id=87175967]
+script = ExtResource("1_pcjl0")

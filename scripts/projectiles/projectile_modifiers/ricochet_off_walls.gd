@@ -15,3 +15,4 @@ func _ricochet() -> void:
 	World.instance.add_child(new_projectile)
 	
 	new_projectile.damage *= damage_mult_per_ricochet
+	projectile.queue_free()

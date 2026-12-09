@@ -9,9 +9,12 @@
 [ext_resource type="Resource" uid="uid://cxsvjow5glj03" path="res://resources/equippables/cig.tres" id="5_cig"]
 [ext_resource type="PackedScene" uid="uid://yujqabvl0mex" path="res://scenes/item_pickup.tscn" id="6_hq1ik"]
 [ext_resource type="Resource" uid="uid://devymrdvhd5e4" path="res://resources/items/pierce.tres" id="7_nfk4m"]
+[ext_resource type="Resource" uid="uid://bdxfmin5kmlau" path="res://resources/equippables/rocket_launcher.tres" id="7_y5ved"]
+[ext_resource type="Resource" uid="uid://ds84d6lbxcwv6" path="res://resources/equippables/rifle.tres" id="8_kv3aw"]
 [ext_resource type="Resource" uid="uid://ctpsg151a75ge" path="res://resources/items/speed.tres" id="8_qwutr"]
 [ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="9_7ycvg"]
 [ext_resource type="Resource" uid="uid://1oj07glmqp32" path="res://resources/items/bullet_explode_chance.tres" id="9_671wp"]
+[ext_resource type="Resource" uid="uid://065frnvflww3" path="res://resources/equippables/sniper.tres" id="9_o7u2a"]
 [ext_resource type="Resource" uid="uid://brjy8q868u4sj" path="res://resources/items/zigzag_bullets.tres" id="10_mo76n"]
 [ext_resource type="Script" uid="uid://caqle6ivcedte" path="res://scripts/ui/pickup_info.gd" id="10_wr18j"]
 [ext_resource type="Resource" uid="uid://ctbwit04oolwg" path="res://resources/items/orbiting_bullets.tres" id="11_42l1d"]
@@ -250,6 +253,18 @@ data = ExtResource("5_cig")
 [node name="CigPickup3" parent="SubViewportContainer/World/World/TestLevel" unique_id=1264748625 instance=ExtResource("3_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6384416, 0.25, -3)
 data = ExtResource("5_cig")
+
+[node name="CigPickup4" parent="SubViewportContainer/World/World/TestLevel" unique_id=589812318 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.104183, 0.5, -4.8904047)
+data = ExtResource("7_y5ved")
+
+[node name="CigPickup5" parent="SubViewportContainer/World/World/TestLevel" unique_id=1280745925 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3576021, 0.5, -4.8904047)
+data = ExtResource("8_kv3aw")
+
+[node name="CigPickup6" parent="SubViewportContainer/World/World/TestLevel" unique_id=824643031 instance=ExtResource("3_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88862514, 0.5, -4.8904047)
+data = ExtResource("9_o7u2a")
 
 [node name="Player" parent="SubViewportContainer/World/World" unique_id=1017654283 instance=ExtResource("2_player")]
 

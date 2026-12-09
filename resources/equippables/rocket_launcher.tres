@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bdxfmin5kmlau"]
+
+[ext_resource type="Script" uid="uid://qey1djfph88v" path="res://scripts/equippables/behaviors/gun_behavior.gd" id="1_gf3y1"]
+[ext_resource type="Script" uid="uid://cvqc71a7jr13s" path="res://scripts/equippables/weapon_data.gd" id="1_gy24v"]
+[ext_resource type="Script" uid="uid://cy0r1pcsrb2g5" path="res://scripts/equippables/sprite_sheet_anim.gd" id="2_7sci0"]
+[ext_resource type="PackedScene" uid="uid://c1omu48thr1w5" path="res://scenes/projectiles/projectile_modifiers/explode_on_hit.tscn" id="2_rta42"]
+[ext_resource type="Texture2D" uid="uid://26hyfycmgsti" path="res://textures/spritesheets/gun_idle_sheet.png" id="3_lxsmp"]
+[ext_resource type="PackedScene" uid="uid://5lf6tf326jpo" path="res://scenes/projectiles/projectile_bodies/rocket.tscn" id="4_gf3y1"]
+[ext_resource type="Texture2D" uid="uid://1a8065ewn6fb" path="res://textures/spritesheets/gun_shoot_sheet.png" id="6_8oli4"]
+[ext_resource type="AudioStream" uid="uid://dssjisvbeuj5c" path="res://audio/sfx/shot.ogg" id="7_7c1wt"]
+
+[sub_resource type="Resource" id="Resource_idle"]
+script = ExtResource("2_7sci0")
+texture = ExtResource("3_lxsmp")
+columns = 25
+frame_count = 30
+
+[sub_resource type="Resource" id="Resource_use"]
+script = ExtResource("2_7sci0")
+texture = ExtResource("6_8oli4")
+columns = 10
+frame_count = 10
+loop = false
+action_trigger_frame = 1
+
+[resource]
+script = ExtResource("1_gy24v")
+damage = 100.0
+fire_rate = 0.35
+projectile_body = ExtResource("4_gf3y1")
+projectile_modifiers = Array[PackedScene]([ExtResource("2_rta42")])
+id = &"gun"
+display_name = "Pistol"
+behavior_script = ExtResource("1_gf3y1")
+idle_anim = SubResource("Resource_idle")
+use_anim = SubResource("Resource_use")
+can_hold_use = true
+placeholder_color = Color(1, 0.5137255, 0.2784314, 1)
+use_sfx = ExtResource("7_7c1wt")

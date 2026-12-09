@@ -76,8 +76,8 @@ func _hit_body(node: Node3D):
 			_destroy_self()
 	
 	if node is StaticBody3D:
-		if is_invincible: return
 		world_hit.emit()
+		if is_invincible: return
 		hit.emit()
 		_destroy_self()
 	

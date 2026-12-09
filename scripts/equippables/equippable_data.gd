@@ -27,6 +27,7 @@ extends Resource
 @export var use_sfx: AudioStream
 @export var equip_sfx: AudioStream
 @export var drop_sfx: AudioStream
+@export var random_pitch_offset: float = 0.0
 
 
 func create_default_behavior() -> EquippableBehavior:
