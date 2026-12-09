@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://db3qxdewsyi36"]
+
+[ext_resource type="Script" uid="uid://dnu3lrigjp5xo" path="res://scripts/projectiles/projectile_modifiers/ricochet_off_walls.gd" id="1_tblm5"]
+
+[node name="RicochetOffWalls" type="Node3D" unique_id=793791901]
+script = ExtResource("1_tblm5")

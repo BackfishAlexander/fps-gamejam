@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_xdn0j")
 item_name = "Exploding Bullets"
-item_description = "Bullets have a +10% chance to explode on impact"
+item_description = "Bullets have a chance to explode on impact"
 item_sprite = ExtResource("2_8xq3q")
 item_node = ExtResource("1_oulsw")
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"

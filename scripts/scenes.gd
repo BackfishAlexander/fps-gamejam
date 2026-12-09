@@ -8,3 +8,4 @@ const MODIFIER_STANDING_STILL: PackedScene = preload("res://scenes/projectiles/p
 const MODIFIER_CAN_REPEATEDLY_HIT: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/can_repeatedly_hit.tscn")
 const MODIFIER_MORE_DAMAGE_SPEED_OVER_TIME: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/speed_damage_over_time.tscn")
 const MODIFIER_PIERCE_RICOCHET: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/pierce_ricochet.tscn")
+const MODIFIER_RICOCHET_OFF_WALLS: PackedScene = preload("res://scenes/projectiles/projectile_modifiers/ricochet_off_walls.tscn")

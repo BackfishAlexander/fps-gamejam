@@ -5,7 +5,7 @@ signal hit
 signal body_hit
 signal world_hit
 
-@onready var shape_cast = $ShapeCast3D
+@onready var shape_cast: ShapeCast3D = $ShapeCast3D
 
 var last_hit_target: Node3D
 

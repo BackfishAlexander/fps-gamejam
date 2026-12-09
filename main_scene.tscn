@@ -19,7 +19,9 @@
 [ext_resource type="Resource" uid="uid://dug6xx5vp5pxq" path="res://resources/items/pierce_ricochet.tres" id="13_m35m6"]
 [ext_resource type="Texture2D" uid="uid://cp7nkjj2bljv0" path="res://textures/spritesheets/goblin_spritesheet2.png" id="14_u0ygc"]
 [ext_resource type="Resource" uid="uid://b5mnvigxyolg3" path="res://resources/items/extra_bullets_chance.tres" id="16_84odl"]
+[ext_resource type="Resource" uid="uid://6p2jpffaglpn" path="res://resources/items/ricochet_off_walls.tres" id="17_ak604"]
 [ext_resource type="Script" uid="uid://c1ac4hshclgi7" path="res://scripts/ui/ui_container.gd" id="18_6jybn"]
+[ext_resource type="Resource" uid="uid://dlhq78h21qrxu" path="res://resources/items/increase_luck.tres" id="18_vimvf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
@@ -371,6 +373,30 @@ item_resource = ExtResource("16_84odl")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.699903, 0.836851, -8.742645)
 item_resource = ExtResource("16_84odl")
 
+[node name="ItemPickup32" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=403819085 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.7353735, 0.836851, -8.742645)
+item_resource = ExtResource("17_ak604")
+
+[node name="ItemPickup33" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1972030496 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.8727753, 0.836851, -12.080605)
+item_resource = ExtResource("18_vimvf")
+
+[node name="ItemPickup34" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=813644465 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.1278248, 0.836851, -12.080605)
+item_resource = ExtResource("18_vimvf")
+
+[node name="ItemPickup35" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=94045551 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.7345595, 0.836851, -12.080605)
+item_resource = ExtResource("18_vimvf")
+
+[node name="ItemPickup36" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1512737933 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.421455, 0.836851, -12.080605)
+item_resource = ExtResource("18_vimvf")
+
+[node name="ItemPickup37" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1364505191 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.3349736, 0.836851, -12.080605)
+item_resource = ExtResource("18_vimvf")
+
 [node name="Label3D" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1467005788]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9.12351, 2.7926064, -3.5206006)
 text = "Orbiting bullets"
@@ -407,6 +433,16 @@ nearby enemies"
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.500853, 2.2389917, -8.690782)
 text = "Chance to fire
 extra bullets"
+
+[node name="Label3D9" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=91669219]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 7.7175236, 2.200825, -8.813768)
+text = "Bullets bounce
+off of walls"
+
+[node name="Label3D10" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1439724467]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 2.3793237, 2.200825, -12.100893)
+text = "Increase Luck
+(chance based effects)"
 
 [node name="Dummy" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.220282, -6.7761936)

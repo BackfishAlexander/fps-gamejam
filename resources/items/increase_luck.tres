@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dlhq78h21qrxu"]
+
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_txlj3"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_xwioo"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_xwioo"]
+
+[sub_resource type="Resource" id="Resource_y7j4h"]
+script = ExtResource("2_xwioo")
+stat_id = 6
+amount = 5.0
+metadata/_custom_type_script = "uid://b0qtbjxd2drdp"
+
+[resource]
+script = ExtResource("1_txlj3")
+item_name = "Clover"
+item_description = "Luck increased"
+item_sprite = ExtResource("1_xwioo")
+stat_upgrades = Array[ExtResource("2_xwioo")]([SubResource("Resource_y7j4h")])
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"
