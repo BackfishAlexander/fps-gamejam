@@ -26,6 +26,7 @@ action_trigger_frame = 1
 script = ExtResource("6_2kpyp")
 damage = 5.0
 fire_rate = 10.0
+projectile_speed = 100.0
 projectile_body = ExtResource("4_ohfgm")
 id = &"gun"
 display_name = "Pistol"

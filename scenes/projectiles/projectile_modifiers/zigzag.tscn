@@ -4,3 +4,5 @@
 
 [node name="SnakePattern" type="Node3D" unique_id=938931007]
 script = ExtResource("1_tmyrn")
+_angle_deg = 40.0
+_frequency_seconds = 0.15

@@ -8,6 +8,8 @@ var _dying: Array[Enemy] = []
 var _pools: Dictionary = {}
 var _cursor: int = 0
 
+var attack_sfx: AudioStream = preload("res://audio/sfx/goblin_attack.ogg")
+
 func spawn(scene: PackedScene, pos: Vector3) -> Enemy:
 	if scene == null or World.instance == null:
 		return null
@@ -192,6 +194,7 @@ func _step_enemy(enemy: Enemy, player_pos: Vector3, player_health: HealthCompone
 			enemy.attack_timer = minf(enemy.attack_duration, interval * 0.85)
 			enemy.cooldown_timer = interval
 			enemy.sprite.play(&"attack")
+			_play_attack_sound_at_pos(enemy.global_position)
 			if player_health != null:
 				player_health.take_damage(enemy.damage)
 		else:
@@ -215,3 +218,6 @@ func _step_enemy(enemy: Enemy, player_pos: Vector3, player_health: HealthCompone
 func _play_anim(enemy: Enemy, anim: StringName) -> void:
 	if enemy.sprite.animation != anim or not enemy.sprite.is_playing():
 		enemy.sprite.play(anim)
+
+func _play_attack_sound_at_pos(global_pos: Vector3) -> void:
+	AudioManager.play_world_sfx(global_pos, attack_sfx, 0.8, 1.0)
