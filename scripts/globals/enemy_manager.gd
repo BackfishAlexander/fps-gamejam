@@ -71,6 +71,7 @@ func begin_death(enemy: Enemy) -> void:
 	enemy.sprite.stop()
 	enemy.sprite.modulate = Color(1.0, 0.25, 0.25, 1.0)
 	_dying.append(enemy)
+	Signals.enemy_killed.emit(enemy)
 
 func despawn(enemy: Enemy) -> void:
 	if enemy == null:

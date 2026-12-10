@@ -11,6 +11,8 @@ func _change_direction_to_nearby_enemy() -> void:
 	var deflect_target: Node3D = null
 	
 	var overlapping_bodies = enemy_detector.get_overlapping_bodies()
+	if overlapping_bodies.is_empty(): return
+	
 	if projectile.last_hit_target in overlapping_bodies:
 		overlapping_bodies.erase(projectile.last_hit_target)
 		

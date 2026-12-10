@@ -25,7 +25,6 @@ StatManager="*uid://c5qhwuu2f2y2a"
 CollisionLayer="*uid://c2vb56qyqv6lt"
 Effects="*uid://84ahugt1x3gs"
 AudioManager="*uid://c22syrdfpwnr0"
-ProjectileSignals="*uid://dqeqvwpjnpjfd"
 ProjectileManager="*uid://bj8xif4ky4s3v"
 Scenes="*uid://dddy5b36yaksb"
 Rng="*uid://d3m14l8hprox6"
@@ -33,6 +32,7 @@ Database="*uid://dc4l2bcpr16k3"
 Currency="*uid://bl3pwbrsailsf"
 EnemyManager="*uid://bdtuimspsly50"
 Fonts="*uid://wdpjyecyx7hk"
+Signals="*uid://dqeqvwpjnpjfd"
 
 [display]
 
