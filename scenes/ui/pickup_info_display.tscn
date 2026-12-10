@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbl2mpbmtnn65" path="res://scripts/ui/item_pickup_display.gd" id="1_18lto"]
 [ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_6kr0x"]
-
-[sub_resource type="Theme" id="Theme_dan3g"]
-default_font_size = 24
+[ext_resource type="Theme" uid="uid://ddj4aksjg528f" path="res://resources/themes/text.tres" id="3_6kr0x"]
 
 [sub_resource type="Animation" id="Animation_ov2lr"]
 length = 0.001
@@ -162,9 +160,9 @@ stretch_mode = 5
 layout_mode = 0
 offset_left = 1205.0
 offset_top = 86.0
-offset_right = 1335.0
+offset_right = 1421.0
 offset_bottom = 120.0
-theme = SubResource("Theme_dan3g")
+theme = ExtResource("3_6kr0x")
 text = "Item Name"
 
 [node name="Description" type="Label" parent="." unique_id=929347868]
@@ -172,8 +170,10 @@ custom_maximum_size = Vector2(240, 240)
 layout_mode = 0
 offset_left = 1188.0
 offset_top = 124.0
-offset_right = 1317.9999
-offset_bottom = 147.0
+offset_right = 1428.0
+offset_bottom = 159.0
+theme = ExtResource("3_6kr0x")
+theme_override_font_sizes/font_size = 16
 text = "This is what this items does"
 vertical_alignment = 1
 autowrap_mode = 3
