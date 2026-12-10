@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cga2envlwp7l1" path="res://scenes/item_nodes/ricochet_off_walls.tscn" id="1_av0bv"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_mjeyg"]
-[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="2_av0bv"]
+[ext_resource type="Texture2D" uid="uid://520ylo87orve" path="res://textures/items/runes/ricochet.jpg" id="2_av0bv"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_e3o4k"]
 
 [resource]

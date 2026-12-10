@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bm87ftd0wlhg6" path="res://scenes/item_nodes/extra_bullets_chance.tscn" id="1_f0yym"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_rr3sf"]
-[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="2_f0yym"]
+[ext_resource type="Texture2D" uid="uid://bi32hqtdnk2ro" path="res://textures/items/runes/more_bullets.png" id="2_f0yym"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_xn0y7"]
 
 [resource]

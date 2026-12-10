@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dlhq78h21qrxu"]
 
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_txlj3"]
-[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="1_xwioo"]
+[ext_resource type="Texture2D" uid="uid://bs2bh8k7abemd" path="res://textures/items/runes/luck.png" id="1_xwioo"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_xwioo"]
 
 [sub_resource type="Resource" id="Resource_y7j4h"]
@@ -15,6 +15,6 @@ script = ExtResource("1_txlj3")
 item_name = "Clover"
 item_description = "Luck increased"
 item_sprite = ExtResource("1_xwioo")
-rune_color = Color(0.2, 0.95, 0.42, 1)
+rune_color = Color(0.1141609, 0.5112086, 0.22174695, 1)
 stat_upgrades = Array[ExtResource("2_xwioo")]([SubResource("Resource_y7j4h")])
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"

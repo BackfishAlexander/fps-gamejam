@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c61ntud0e2cvv" path="res://scenes/item_nodes/bullet_speed_damage_over_time.tscn" id="1_58rgk"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_dycbh"]
-[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="2_58rgk"]
+[ext_resource type="Texture2D" uid="uid://cvp700j8xbyuc" path="res://textures/items/runes/speed_over_time.png" id="2_58rgk"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_wuxpt"]
 
 [resource]
@@ -11,5 +11,5 @@ item_name = "Charged Bullets"
 item_description = "Bullets gain speed and damage over time"
 item_sprite = ExtResource("2_58rgk")
 item_node = ExtResource("1_58rgk")
-rune_color = Color(1, 0.78, 0.18, 1)
+rune_color = Color(0.9843137, 0.5882353, 0, 1)
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"

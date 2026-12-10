@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://dug6xx5vp5pxq"]
 
 [ext_resource type="PackedScene" uid="uid://bl2qgype3hi40" path="res://scenes/item_nodes/pierce_ricochet.tscn" id="1_wwpj6"]
-[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="2_wwpj6"]
+[ext_resource type="Texture2D" uid="uid://b8l5pybqipue8" path="res://textures/items/runes/bounce_target.png" id="2_wwpj6"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="3_2qkhs"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="4_t2tjg"]
 
@@ -17,6 +17,6 @@ item_name = "Bouncy bullets"
 item_description = "Bullets bounce to a nearby enemy per pierce +1 Pierce"
 item_sprite = ExtResource("2_wwpj6")
 item_node = ExtResource("1_wwpj6")
-rune_color = Color(0.55, 1, 0.22, 1)
+rune_color = Color(1, 0, 0, 1)
 stat_upgrades = Array[ExtResource("4_t2tjg")]([SubResource("Resource_nppww")])
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"
