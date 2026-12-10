@@ -20,6 +20,8 @@ func spawn(scene: PackedScene, pos: Vector3) -> Enemy:
 			break
 	if enemy == null:
 		enemy = scene.instantiate() as Enemy
+		enemy.collision_layer = 0
+		enemy.set_collision_layer_value(CollisionLayer.ENEMIES, true)
 		if enemy == null:
 			return null
 		enemy.source_scene = scene
