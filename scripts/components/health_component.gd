@@ -2,16 +2,25 @@ class_name HealthComponent
 extends Node
 
 signal has_died
+signal health_changed(new_health: float)
 
 @export var health: float = 100.0
 @export var sprite: SpriteBase3D
 var _hit_splash_seconds: float = 0.1
 
 
+func set_health(value: float) -> void:
+	health = maxf(0.0, value)
+	health_changed.emit(health)
+
 func take_damage(amount: float):
-	health -= amount
+	if health <= 0:
+		return
+	health = maxf(0.0, health - amount)
+	health_changed.emit(health)
 	if health <= 0:
 		_die()
+		return
 	
 	if sprite:
 		_play_hit_flash(sprite)

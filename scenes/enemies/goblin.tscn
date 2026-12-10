@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://iulkjis21ia6"]
+
+[ext_resource type="Script" uid="uid://dwn0umlpg866b" path="res://scripts/enemies/enemy.gd" id="1_e1a2b"]
+[ext_resource type="Texture2D" uid="uid://cp7nkjj2bljv0" path="res://textures/spritesheets/goblin_spritesheet2.png" id="2_g3c4d"]
+[ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="3_h5e6f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a01"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a02"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a03"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a04"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a05"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a06"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i01"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i02"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w01"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w02"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w03"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w04"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w05"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w06"]
+atlas = ExtResource("2_g3c4d")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gob01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a06")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i02")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w06")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gob01"]
+radius = 0.56
+height = 1.46
+
+[node name="Goblin" type="CharacterBody3D" unique_id=452927029]
+collision_layer = 4
+script = ExtResource("1_e1a2b")
+attack_range = 1.0
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=913593014]
+transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0.77, 0)
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_gob01")
+animation = &"idle"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1679200565 node_paths=PackedStringArray("sprite")]
+script = ExtResource("3_h5e6f")
+sprite = NodePath("../AnimatedSprite3D")
+metadata/_custom_type_script = "uid://cg410qpa350jb"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1445642539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
+shape = SubResource("CapsuleShape3D_gob01")

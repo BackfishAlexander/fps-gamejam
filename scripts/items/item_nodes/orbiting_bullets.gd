@@ -28,11 +28,14 @@ func _spawn_projectiles() -> void:
 		var projectile: Projectile = Scenes.PROJECTILE.instantiate()
 		projectile.add_child(Scenes.MODIFIER_STANDING_STILL.instantiate())
 		projectile.add_child(Scenes.MODIFIER_CAN_REPEATEDLY_HIT.instantiate())
-		projectile.add_child(projectile_body.instantiate())
+		var body: ProjectileBody = projectile_body.instantiate()
+		projectile.add_child(body)
 		
 		projectile.initialize(_get_projectile_props())
 		add_child(projectile)
 		projectile.position = spawn_pos
+		if body.sprite:
+			body.sprite.modulate.a = 0.5 # just making this a little more visible until i finish the projectile art lol
 
 func _get_projectile_props() -> ProjectileProps:
 	var props: ProjectileProps = ProjectileProps.new()

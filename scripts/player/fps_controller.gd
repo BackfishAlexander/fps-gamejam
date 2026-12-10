@@ -12,6 +12,7 @@ var _pitch := 0.0
 @onready var camera: Camera3D = $Camera3D
 @onready var inventory: HandInventory = $HandInventory
 @onready var item_manager: ItemManager = $ItemManager
+@onready var health_component: HealthComponent = $HealthComponent
 
 
 func _ready() -> void:
