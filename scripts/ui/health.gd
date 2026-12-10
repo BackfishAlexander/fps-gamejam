@@ -1,4 +1,6 @@
-extends Label
+extends TextureProgressBar
+
+@onready var label: Label = $Label
 
 func _ready() -> void:
 	call_deferred("_connect_health")
@@ -11,4 +13,5 @@ func _connect_health() -> void:
 	hc.health_changed.connect(_display_health)
 
 func _display_health(amount: float) -> void:
-	text = "HP: %d" % int(ceil(amount))
+	value = amount
+	label.text = "%d/100" % amount # Hardcoded 100 for now
