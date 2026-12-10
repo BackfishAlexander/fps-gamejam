@@ -35,7 +35,7 @@ billboard_keep_scale = true
 material = SubResource("StandardMaterial3D_8dm26")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d6bb2"]
-radius = 3.0
+radius = 5.0
 
 [node name="Explosion" type="GPUParticles3D" unique_id=2090505836]
 emitting = false
