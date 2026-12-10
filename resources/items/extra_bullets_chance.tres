@@ -2,14 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://bm87ftd0wlhg6" path="res://scenes/item_nodes/extra_bullets_chance.tscn" id="1_f0yym"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_rr3sf"]
-[ext_resource type="Texture2D" uid="uid://d1v546vg4j5rg" path="res://textures/items/runes/extra_bullets.png" id="1_xn0y7"]
+[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="2_f0yym"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_xn0y7"]
 
 [resource]
 script = ExtResource("1_rr3sf")
 item_name = "More bullets!"
 item_description = "Chance to fire extra bullets"
-item_sprite = ExtResource("1_xn0y7")
+item_sprite = ExtResource("2_f0yym")
 item_node = ExtResource("1_f0yym")
 rune_color = Color(0.25, 0.75, 1, 1)
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"

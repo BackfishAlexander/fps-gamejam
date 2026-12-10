@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://ctpsg151a75ge"]
 
-[ext_resource type="Texture2D" uid="uid://bsb4rntrj7msh" path="res://textures/items/runes/speed.png" id="1_fj6ot"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_mdloo"]
+[ext_resource type="Texture2D" uid="uid://ylnl8q0c0iy3" path="res://textures/items/runes/default_rune.png" id="1_uabu3"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="3_uabu3"]
 
 [sub_resource type="Resource" id="Resource_p11w3"]
@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://b0qtbjxd2drdp"
 script = ExtResource("1_mdloo")
 item_name = "Boot"
 item_description = "+10% Movement Speed"
-item_sprite = ExtResource("1_fj6ot")
+item_sprite = ExtResource("1_uabu3")
 rune_color = Color(1, 0.88, 0.3, 1)
 stat_upgrades = Array[ExtResource("3_uabu3")]([SubResource("Resource_p11w3")])
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"
