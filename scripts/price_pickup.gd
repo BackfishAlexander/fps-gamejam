@@ -17,7 +17,7 @@ func initialize(buyable_resource: Resource) -> void:
 	)
 	
 	if buyable_resource is ItemResource:
-		_sprite.texture = buyable_resource.item_sprite
+		RuneSlateArt.apply_to_sprite3d(_sprite, buyable_resource)
 	
 	# We can change this later once we have proper visuals for the equipment
 	elif buyable_resource is EquippableData:
@@ -33,7 +33,8 @@ func initialize(buyable_resource: Resource) -> void:
 	_resource = buyable_resource
 
 func _process(_delta: float) -> void:
-	_sprite.look_at(FPSController.instance.camera.global_position)
+	if not (_resource is ItemResource and (_resource as ItemResource).use_rune_slate):
+		_sprite.look_at(FPSController.instance.camera.global_position)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pickup"):

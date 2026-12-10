@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b3ns2sdoh321e" path="res://scenes/item_nodes/bullet_explode_chance.tscn" id="1_oulsw"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_xdn0j"]
-[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_8xq3q"]
+[ext_resource type="Texture2D" uid="uid://cqgkpbmcyfrm7" path="res://textures/items/runes/exploding_bullets.png" id="2_8xq3q"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="4_8xq3q"]
 
 [resource]
@@ -11,4 +11,5 @@ item_name = "Exploding Bullets"
 item_description = "Bullets have a chance to explode on impact"
 item_sprite = ExtResource("2_8xq3q")
 item_node = ExtResource("1_oulsw")
+rune_color = Color(1, 0.32, 0.1, 1)
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"

@@ -12,7 +12,7 @@ var item_resource: ItemResource
 
 func _ready() -> void:
 	assert(item_resource != null, "ItemPickupDisplay must have an item_resource set.")
-	texture_rect.texture = item_resource.item_sprite
+	RuneSlateArt.apply_to_texture_rect(texture_rect, item_resource)
 	name_label.text = item_resource.item_name
 	description_label.text = item_resource.item_description
 

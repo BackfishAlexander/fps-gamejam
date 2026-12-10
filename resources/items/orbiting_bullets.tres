@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://ctbwit04oolwg"]
 
-[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="1_llhnj"]
+[ext_resource type="Texture2D" uid="uid://1wqvioc5owr7" path="res://textures/items/runes/orbit.png" id="1_llhnj"]
 [ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_t75cs"]
 [ext_resource type="PackedScene" uid="uid://c2eo03w4dee83" path="res://scenes/item_nodes/orbiting_bullets.tscn" id="1_uwlue"]
 [ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_llhnj"]
@@ -11,4 +11,5 @@ item_name = "Orbit"
 item_description = "Gain a pair of orbiting projectiles"
 item_sprite = ExtResource("1_llhnj")
 item_node = ExtResource("1_uwlue")
+rune_color = Color(0.72, 0.32, 1, 1)
 metadata/_custom_type_script = "uid://c5kh5fv18ve87"
