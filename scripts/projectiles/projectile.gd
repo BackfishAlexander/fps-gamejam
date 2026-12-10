@@ -9,7 +9,7 @@ signal world_hit
 
 var last_hit_target: Node3D
 
-var hit_sfx = preload("res://audio/sfx/hit.ogg")
+var hit_sfx = preload("res://audio/sfx/hit2.ogg")
 var body: ProjectileBody
 var direction: Vector3
 var speed: float

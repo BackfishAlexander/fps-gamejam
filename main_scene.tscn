@@ -27,6 +27,8 @@
 [ext_resource type="Resource" uid="uid://dlhq78h21qrxu" path="res://resources/items/increase_luck.tres" id="18_vimvf"]
 [ext_resource type="PackedScene" uid="uid://bes41vufkc61d" path="res://scenes/price_pickup.tscn" id="21_ghshe"]
 [ext_resource type="PackedScene" uid="uid://jneqlapifvuo" path="res://scenes/level/Levels/shop/shop.tscn" id="22_5smuj"]
+[ext_resource type="Resource" uid="uid://odijr1l8w1mu" path="res://resources/items/heal_on_kill.tres" id="22_yh4yk"]
+[ext_resource type="Resource" uid="uid://gaxuisc5b4nh" path="res://resources/items/regen_increase.tres" id="23_p8s74"]
 [ext_resource type="Script" uid="uid://bwib2f3debmui" path="res://scripts/ui/currency.gd" id="24_fv2he"]
 [ext_resource type="Script" uid="uid://cxy2bdt083ct" path="res://scripts/ui/health.gd" id="25_hp01a"]
 [ext_resource type="Theme" uid="uid://ddj4aksjg528f" path="res://resources/themes/text.tres" id="30_j8kkg"]
@@ -441,6 +443,18 @@ item_resource = ExtResource("18_vimvf")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.3349736, 0.836851, -12.080605)
 item_resource = ExtResource("18_vimvf")
 
+[node name="ItemPickup38" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=883469109 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4933977, 0.5642967, 2.9516947)
+item_resource = ExtResource("22_yh4yk")
+
+[node name="ItemPickup39" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1720641142 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.631103, 0.836851, -0.6295204)
+item_resource = ExtResource("23_p8s74")
+
+[node name="ItemPickup40" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=281808868 instance=ExtResource("6_hq1ik")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.654392, 0.836851, -0.6295204)
+item_resource = ExtResource("23_p8s74")
+
 [node name="Label3D" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1467005788]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 9.12351, 2.7926064, -3.5206006)
 text = "Orbiting bullets"
@@ -487,6 +501,14 @@ off of walls"
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 2.3793237, 2.200825, -12.100893)
 text = "Increase Luck
 (chance based effects)"
+
+[node name="Label3D11" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=2061968911]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.446969, 2.108386, 2.8675644)
+text = "Heal on kill"
+
+[node name="Label3D12" type="Label3D" parent="SubViewportContainer/World/World/PickupTestContainer" unique_id=1350595392]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.717081, 2.2389917, -0.7016413)
+text = "Increase Regen"
 
 [node name="Dummy" type="CharacterBody3D" parent="SubViewportContainer/World/World" unique_id=641446311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.220282, -6.7761936)

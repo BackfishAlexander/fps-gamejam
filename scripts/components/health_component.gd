@@ -7,10 +7,21 @@ signal health_changed(new_health: float)
 @export var health: float = 100.0
 @export var sprite: SpriteBase3D
 var _hit_splash_seconds: float = 0.1
+var _max_health: float
 
+func _ready() -> void:
+	_max_health = health
 
 func set_health(value: float) -> void:
 	health = maxf(0.0, value)
+	health_changed.emit(health)
+
+func add_health(amount: float) -> void:
+	if health >= _max_health:
+		return
+	
+	health += amount
+	health = min(100, health)
 	health_changed.emit(health)
 
 func take_damage(amount: float):

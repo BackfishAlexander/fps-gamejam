@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://odijr1l8w1mu"]
+
+[ext_resource type="Script" uid="uid://c5kh5fv18ve87" path="res://scripts/items/item_resource.gd" id="1_6k23g"]
+[ext_resource type="PackedScene" uid="uid://c8hsladh5m4e1" path="res://scenes/item_nodes/heal_on_kill.tscn" id="1_khlgn"]
+[ext_resource type="Script" uid="uid://b0qtbjxd2drdp" path="res://scripts/stats/stat_upgrade.gd" id="2_11wnr"]
+[ext_resource type="Texture2D" uid="uid://df2i4mtcapp3v" path="res://textures/items/runes/heal_on_kill.png" id="2_khlgn"]
+
+[resource]
+script = ExtResource("1_6k23g")
+item_name = "Bloodlust"
+item_description = "Heal on kill"
+item_sprite = ExtResource("2_khlgn")
+item_node = ExtResource("1_khlgn")
+rune_color = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://c5kh5fv18ve87"

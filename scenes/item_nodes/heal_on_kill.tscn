@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c8hsladh5m4e1"]
+
+[ext_resource type="Script" uid="uid://cwklwahpehhwd" path="res://scripts/items/item_nodes/heal_on_kill.gd" id="1_yvewd"]
+
+[node name="HealOnKill" type="Node3D" unique_id=556902001]
+script = ExtResource("1_yvewd")
+health_per_kill = 1.0

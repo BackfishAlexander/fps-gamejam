@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://csrybf2w078sc" path="res://scenes/projectiles/projectile_bodies/normal_bullet.tscn" id="4_4t0ox"]
 [ext_resource type="Script" uid="uid://cvqc71a7jr13s" path="res://scripts/equippables/weapon_data.gd" id="5_awfex"]
 [ext_resource type="PackedScene" uid="uid://db3qxdewsyi36" path="res://scenes/projectiles/projectile_modifiers/ricochet_off_walls.tscn" id="6_4p4y4"]
+[ext_resource type="PackedScene" uid="uid://i14yaqsuura0" path="res://scenes/projectiles/projectile_modifiers/invincible.tscn" id="6_4t0ox"]
 [ext_resource type="Texture2D" uid="uid://1a8065ewn6fb" path="res://textures/spritesheets/gun_shoot_sheet.png" id="6_ut303"]
 [ext_resource type="AudioStream" uid="uid://dssjisvbeuj5c" path="res://audio/sfx/shot.ogg" id="7_upi7c"]
 
@@ -28,8 +29,9 @@ script = ExtResource("5_awfex")
 damage = 100.0
 fire_rate = 0.5
 projectile_speed = 100.0
+projectile_lifetime = 2.0
 projectile_body = ExtResource("4_4t0ox")
-projectile_modifiers = Array[PackedScene]([ExtResource("6_4p4y4")])
+projectile_modifiers = Array[PackedScene]([ExtResource("6_4p4y4"), ExtResource("6_4t0ox")])
 id = &"gun"
 display_name = "Pistol"
 behavior_script = ExtResource("1_evi2k")
