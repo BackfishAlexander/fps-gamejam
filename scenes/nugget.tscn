@@ -20,6 +20,7 @@ script = ExtResource("1_kee8j")
 transform = Transform3D(0.35355338, -0.35355338, 0, 0.35355338, 0.35355338, 0, 0, 0, 0.5, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_v4xk1")
 modulate = Color(18.892, 18.892, 0, 1)
+billboard = 1
 texture = ExtResource("2_v4xk1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197185098]

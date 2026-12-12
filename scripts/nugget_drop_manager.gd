@@ -11,9 +11,10 @@ var _nuggets: Array[Nugget] = []
 var _nuggets_attracting: Array = []
 
 func _ready() -> void:
-	await get_tree().process_frame
 	Signals.enemy_killed.connect(_drop_nugget_at_enemy)
-	FPSController.instance.nugget_magnet.nugget_detected.connect(_start_attracting)
+	Signals.player_ready.connect(func():
+		FPSController.instance.nugget_magnet.nugget_detected.connect(_start_attracting)
+	)
 
 func _physics_process(_delta: float) -> void:
 	_attract_nuggets()

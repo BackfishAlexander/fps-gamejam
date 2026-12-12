@@ -46,7 +46,7 @@ func _play_anim() -> void:
 	scale = Vector2(1, 1) * min(1.2 + _current_scale_bonus, _max_scale)
 	_tween.set_trans(Tween.TRANS_BACK)
 	_tween.set_ease(Tween.EASE_OUT)
-	_tween.tween_property(self, "scale", Vector2(1, 1), 0.15 * _current_scale_bonus)
+	_tween.tween_property(self, "scale", Vector2(1, 1), max(0.15 * _current_scale_bonus, 0.15))
 	_tween.tween_property(self, "modulate", Color.WHITE, 0.3)\
 		.set_delay(_scale_reset_time)
 	

@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://cmjkcqumhpw2m"]
+
+[ext_resource type="Script" uid="uid://5nl34b1x4jev" path="res://scripts/main_menu.gd" id="1_2j5py"]
+[ext_resource type="Script" uid="uid://bmnoo72ucbp20" path="res://scripts/world.gd" id="1_hmqxk"]
+[ext_resource type="Texture2D" uid="uid://dfkn82eb2c1wo" path="res://textures/environment_sprites/ceiling_moss_slab.png" id="1_w0sx8"]
+[ext_resource type="Theme" uid="uid://ddj4aksjg528f" path="res://resources/themes/text.tres" id="2_6egh8"]
+[ext_resource type="Script" uid="uid://bx3q6r4km80h6" path="res://scripts/ui/mainmenu_camera_container.gd" id="2_55467"]
+[ext_resource type="PackedScene" uid="uid://bdc65svpqtjm" path="res://scenes/level/Levels/test_dungeon.tscn" id="3_nfgcl"]
+[ext_resource type="PackedScene" uid="uid://dwp3c2cjkof46" path="res://scenes/player.tscn" id="3_tfjkd"]
+[ext_resource type="Script" uid="uid://dlsnnjiqt0hfx" path="res://scripts/ui/main_menu.gd" id="6_shj7d"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_55467"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_55467")
+
+[sub_resource type="Environment" id="Environment_tfjkd"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+fog_light_color = Color(0.89650625, 0.0004703337, 0.8608258, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6egh8"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shj7d"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 0.9254902)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_shj7d"]
+
+[node name="MainMenu" type="Node3D" unique_id=1590418746]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=996816752]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1440392066]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1446854491]
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(576, 324)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=717325015]
+script = ExtResource("1_hmqxk")
+
+[node name="MainMenu" type="Node3D" parent="SubViewportContainer/SubViewport/World" unique_id=1110376136 node_paths=PackedStringArray("cam")]
+script = ExtResource("1_2j5py")
+cam = NodePath("CameraContainer/Camera3D")
+
+[node name="EnemySpawns" type="Node3D" parent="SubViewportContainer/SubViewport/World/MainMenu" unique_id=451728885]
+
+[node name="Marker3D" type="Marker3D" parent="SubViewportContainer/SubViewport/World/MainMenu/EnemySpawns" unique_id=1611443322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2742507, -2.6551123)
+
+[node name="Marker3D2" type="Marker3D" parent="SubViewportContainer/SubViewport/World/MainMenu/EnemySpawns" unique_id=160545098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3116906, 1.2742507, 2.0278409)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/World/MainMenu" unique_id=914233553]
+environment = SubResource("Environment_tfjkd")
+
+[node name="LevelLoader" parent="SubViewportContainer/SubViewport/World/MainMenu" unique_id=1509733233 instance=ExtResource("3_nfgcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.114068, -0.06004429, -139.53864)
+
+[node name="Safezone" type="Node3D" parent="SubViewportContainer/SubViewport/World/MainMenu/LevelLoader" unique_id=1809359739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.119832, 0, 139.76474)
+
+[node name="CameraContainer" type="Node3D" parent="SubViewportContainer/SubViewport/World/MainMenu" unique_id=1172202115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5834858, -0.07724357, -4.6368885)
+script = ExtResource("2_55467")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/World/MainMenu/CameraContainer" unique_id=241904101]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2.1064029, 5.724558)
+
+[node name="Player" parent="SubViewportContainer/SubViewport/World/MainMenu" unique_id=690488813 instance=ExtResource("3_tfjkd")]
+move_speed = 6.0
+jump_velocity = 4.8
+mouse_sensitivity = 0.0025
+
+[node name="Camera3D" parent="SubViewportContainer/SubViewport/World/MainMenu/Player" index="2" unique_id=1619350835]
+current = false
+
+[node name="HandsLayer" parent="SubViewportContainer/SubViewport/World/MainMenu/Player" index="4" unique_id=596244298]
+visible = false
+
+[node name="AudioStreamPlayer3D" parent="SubViewportContainer/SubViewport/World/MainMenu/Player" index="5" unique_id=950380586]
+visible = false
+
+[node name="Control" type="Control" parent="." unique_id=1228257039]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_shj7d")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=221146809]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.16470589, 0.16470589, 0.65882355)
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=837299804]
+visible = false
+layout_mode = 0
+offset_right = 1195.0
+offset_bottom = 692.0
+texture = ExtResource("1_w0sx8")
+stretch_mode = 1
+
+[node name="Play" type="Button" parent="Control" unique_id=1601592761]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -583.0
+offset_top = -50.5
+offset_right = 583.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_6egh8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6egh8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_shj7d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_shj7d")
+text = "Play"
+
+[connection signal="tree_exited" from="SubViewportContainer/SubViewport/World" to="SubViewportContainer/SubViewport/World" method="_on_tree_exited"]
+[connection signal="tree_exited" from="SubViewportContainer/SubViewport/World/MainMenu/Player" to="SubViewportContainer/SubViewport/World/MainMenu/Player" method="_on_tree_exited"]
+[connection signal="pressed" from="Control/Play" to="Control" method="_on_play_pressed"]
+
+[editable path="SubViewportContainer/SubViewport/World/MainMenu/Player"]

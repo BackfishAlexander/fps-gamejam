@@ -10,6 +10,9 @@ var _cursor: int = 0
 
 var attack_sfx: AudioStream = preload("res://audio/sfx/goblin_attack.ogg")
 
+func _ready() -> void:
+	get_tree().scene_changed.connect(_reset)
+
 func spawn(scene: PackedScene, pos: Vector3) -> Enemy:
 	if scene == null or World.instance == null:
 		return null
@@ -214,6 +217,12 @@ func _step_enemy(enemy: Enemy, player_pos: Vector3, player_health: HealthCompone
 	
 	enemy.state = Enemy.State.IDLE
 	_play_anim(enemy, &"idle")
+
+func _reset() -> void:
+	_enemies.clear()
+	_dying.clear()
+	_pools.clear()
+	_cursor = 0
 
 func _play_anim(enemy: Enemy, anim: StringName) -> void:
 	if enemy.sprite.animation != anim or not enemy.sprite.is_playing():

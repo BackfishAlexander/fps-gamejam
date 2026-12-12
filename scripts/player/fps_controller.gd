@@ -20,6 +20,7 @@ func _ready() -> void:
 	instance = self
 	inventory.initialize(self, camera)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Signals.player_ready.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -66,3 +67,8 @@ func _physics_process(delta: float) -> void:
 
 func try_pickup(pickup: EquippablePickup) -> bool:
 	return inventory.try_pickup(pickup)
+
+
+func _on_tree_exited() -> void:
+	instance = null
+	print(instance)
