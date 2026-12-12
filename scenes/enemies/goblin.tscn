@@ -127,7 +127,6 @@ height = 1.46
 [node name="Goblin" type="CharacterBody3D" unique_id=452927029]
 collision_layer = 4
 script = ExtResource("1_e1a2b")
-attack_range = 1.0
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=913593014]
 transform = Transform3D(1.7178507, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0.77, 0)

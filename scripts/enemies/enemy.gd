@@ -6,7 +6,7 @@ enum State { IDLE, CHASE, ATTACK, DYING }
 @export var max_health: float = 50.0
 @export var move_speed: float = 3.5
 @export var aggro_range: float = 14.0
-@export var attack_range: float = 2.0
+@export var attack_range: float = 1.5
 @export var attack_rate: float = 1.0
 @export var attack_duration: float = 0.6
 @export var death_duration: float = 0.35
