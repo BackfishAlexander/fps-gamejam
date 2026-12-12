@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cf8itfutgyf4y"]
+
+[ext_resource type="Script" uid="uid://bxitb3y3ybpfl" path="res://scripts/items/nugget.gd" id="1_kee8j"]
+[ext_resource type="Shader" uid="uid://dspr357r0o1lv" path="res://shaders/nugget.gdshader" id="2_rn5co"]
+[ext_resource type="Texture2D" uid="uid://ck1boa7xibjll" path="res://icon.svg" id="2_v4xk1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v4xk1"]
+render_priority = 0
+shader = ExtResource("2_rn5co")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
+[node name="Nugget" type="Area3D" unique_id=311781388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.437791, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_kee8j")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1196022487]
+transform = Transform3D(0.35355338, -0.35355338, 0, 0.35355338, 0.35355338, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_v4xk1")
+modulate = Color(18.892, 18.892, 0, 1)
+texture = ExtResource("2_v4xk1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197185098]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -33,6 +33,7 @@ Currency="*uid://bl3pwbrsailsf"
 EnemyManager="*uid://bdtuimspsly50"
 Fonts="*uid://wdpjyecyx7hk"
 Signals="*uid://dqeqvwpjnpjfd"
+DropManager="*uid://cypj77h08572x"
 
 [display]
 
@@ -94,6 +95,7 @@ temp_shoot={
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Enemies"
 3d_physics/layer_4="Pickups"
+3d_physics/layer_5="Nuggets"
 
 [physics]
 

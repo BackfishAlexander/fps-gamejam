@@ -11,14 +11,21 @@
 [ext_resource type="PackedScene" uid="uid://csrybf2w078sc" path="res://scenes/projectiles/projectile_bodies/normal_bullet.tscn" id="9_ur7pv"]
 [ext_resource type="Script" uid="uid://cg410qpa350jb" path="res://scripts/components/health_component.gd" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://crjy8u5mleuns" path="res://scripts/player/regen_manager.gd" id="11_d2wvv"]
+[ext_resource type="Script" uid="uid://skc2c5f654kv" path="res://scripts/player/nugget_magnet.gd" id="12_3v2ag"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4
 height = 1.8
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_3v2ag"]
+radius = 4.447
+
 [node name="Player" type="CharacterBody3D" unique_id=690488813]
 collision_layer = 2
 script = ExtResource("1_ctrl")
+move_speed = null
+jump_velocity = null
+mouse_sensitivity = null
 
 [node name="ItemManager" type="Node3D" parent="." unique_id=667895050]
 script = ExtResource("2_tuyoq")
@@ -92,3 +99,12 @@ metadata/_custom_type_script = "uid://cg410qpa350jb"
 [node name="RegenManager" type="Node" parent="." unique_id=1871618559 node_paths=PackedStringArray("health_component")]
 script = ExtResource("11_d2wvv")
 health_component = NodePath("../HealthComponent")
+
+[node name="NuggetMagnet" type="Area3D" parent="." unique_id=454974734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80310965, 0)
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("12_3v2ag")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NuggetMagnet" unique_id=1852885252]
+shape = SubResource("SphereShape3D_3v2ag")

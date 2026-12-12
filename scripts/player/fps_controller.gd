@@ -13,6 +13,7 @@ var _pitch := 0.0
 @onready var inventory: HandInventory = $HandInventory
 @onready var item_manager: ItemManager = $ItemManager
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var nugget_magnet: NuggetMagnet = $NuggetMagnet
 
 
 func _ready() -> void:

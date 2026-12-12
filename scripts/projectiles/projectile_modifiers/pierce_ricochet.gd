@@ -15,6 +15,9 @@ func _change_direction_to_nearby_enemy() -> void:
 	
 	if projectile.last_hit_target in overlapping_bodies:
 		overlapping_bodies.erase(projectile.last_hit_target)
+	
+	if overlapping_bodies.is_empty():
+		return
 		
 	deflect_target = overlapping_bodies[randi_range(0, len(overlapping_bodies) - 1)]
 	

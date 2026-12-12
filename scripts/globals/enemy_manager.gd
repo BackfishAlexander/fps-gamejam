@@ -211,7 +211,7 @@ func _step_enemy(enemy: Enemy, player_pos: Vector3, player_health: HealthCompone
 		if col != null:
 			enemy.move_and_collide(col.get_remainder().slide(col.get_normal()))
 		return
-
+	
 	enemy.state = Enemy.State.IDLE
 	_play_anim(enemy, &"idle")
 

@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bmnoo72ucbp20" path="res://scripts/world.gd" id="1_6jybn"]
 [ext_resource type="PackedScene" uid="uid://bdc65svpqtjm" path="res://scenes/level/Levels/test_dungeon.tscn" id="1_7th4q"]
+[ext_resource type="AudioStream" uid="uid://dwifjfr0dnv8y" path="res://audio/sfx/nugget_pickup.ogg" id="1_gfmxp"]
 [ext_resource type="AudioStream" uid="uid://cv40lfkwwmh2e" path="res://audio/music.ogg" id="1_m35m6"]
+[ext_resource type="Script" uid="uid://wkct88wgj13k" path="res://scripts/effects/nugget_pickup.gd" id="1_o4fqm"]
 [ext_resource type="PackedScene" uid="uid://dwp3c2cjkof46" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://bjqmcmq56fqj" path="res://scenes/equippable_pickup.tscn" id="3_pickup"]
 [ext_resource type="Resource" uid="uid://cimfrvrn7gftv" path="res://resources/equippables/gun.tres" id="4_gun"]
@@ -217,6 +219,12 @@ audio_listener_enable_3d = true
 size = Vector2i(576, 324)
 render_target_update_mode = 4
 
+[node name="NuggetPickup" type="AudioStreamPlayer" parent="SubViewportContainer/World" unique_id=758574906]
+stream = ExtResource("1_gfmxp")
+max_polyphony = 4
+script = ExtResource("1_o4fqm")
+pitch_reset_time = 1.0
+
 [node name="World" type="Node3D" parent="SubViewportContainer/World" unique_id=375461581]
 script = ExtResource("1_6jybn")
 
@@ -233,7 +241,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.119832, 0, 139.76474)
 
 [node name="Music" type="AudioStreamPlayer" parent="SubViewportContainer/World/World" unique_id=1296941742]
 stream = ExtResource("1_m35m6")
-autoplay = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/World/World" unique_id=1112000152]
 environment = SubResource("Environment_1")
