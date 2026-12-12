@@ -93,6 +93,10 @@ visible = false
 [node name="AudioStreamPlayer3D" parent="SubViewportContainer/SubViewport/World/MainMenu/Player" index="5" unique_id=950380586]
 visible = false
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/World" unique_id=620229744]
+transform = Transform3D(0.8660253, -0.35355332, 0.35355374, 0, 0.70710725, 0.7071064, -0.50000024, -0.61237204, 0.61237276, 0, 6, 0)
+shadow_enabled = true
+
 [node name="Control" type="Control" parent="." unique_id=1228257039]
 layout_mode = 3
 anchors_preset = 15
