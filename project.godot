@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="fps gamejam"
-run/main_scene="uid://qhfr7qpmt2uu"
+run/main_scene="uid://cmjkcqumhpw2m"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
